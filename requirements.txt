@@ -1,0 +1,23 @@
+# FastAPI and Server
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# PyTorch (CUDA 11.8)
+torch>=2.1.0
+torchaudio>=2.1.0
+
+# FunASR and ModelScope
+funasr>=1.0.0
+modelscope>=1.10.0
+
+# Audio Processing
+numpy>=1.24.0
+soundfile>=0.12.0
+
+# Pipeline Dependencies
+instructor>=1.0.0
+openai>=1.0.0
+pydantic>=2.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0

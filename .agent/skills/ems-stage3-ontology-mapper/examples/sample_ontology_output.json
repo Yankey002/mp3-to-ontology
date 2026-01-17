@@ -1,0 +1,283 @@
+{
+    "objects": [
+        {
+            "object_type": "Employee",
+            "display_name": "员工",
+            "description": "全员基础信息库。申请人、审批人、财务专员等均属于此对象，通过 role_tags 区分角色。",
+            "category": "Role",
+            "relationship_notes": "【员工】是【CAA申请单】的发起人、审批人和处理人。",
+            "primary_key": "employee_id",
+            "properties": [
+                {
+                    "name": "employee_id",
+                    "type": "String",
+                    "description": "工号 (PK)"
+                },
+                {
+                    "name": "full_name",
+                    "type": "String",
+                    "description": "员工姓名"
+                },
+                {
+                    "name": "department_name",
+                    "type": "String",
+                    "description": "所属部门"
+                },
+                {
+                    "name": "role_tags",
+                    "type": "List<String>",
+                    "description": "系统角色: ['General_User', 'Approver', 'Finance_Specialist']"
+                }
+            ]
+        },
+        {
+            "object_type": "CAA_Application",
+            "display_name": "CAA借款申请单",
+            "description": "备用金/借款申请表单，包含借款所需的所有信息。",
+            "category": "Document",
+            "relationship_notes": "【CAA申请单】由【员工】发起；关联至【邮件前置审批】；被【财务专员】审核。",
+            "primary_key": "caa_id",
+            "lifecycle": [
+                "Draft",
+                "Pending_Approval",
+                "Approved",
+                "Finance_Review",
+                "Returned",
+                "Archived"
+            ],
+            "properties": [
+                {
+                    "name": "caa_id",
+                    "type": "String",
+                    "description": "申请单唯一编号"
+                },
+                {
+                    "name": "applicant_id",
+                    "type": "String",
+                    "description": "申请人ID",
+                    "is_foreign_key": true,
+                    "references": "Employee.employee_id"
+                },
+                {
+                    "name": "loan_amount",
+                    "type": "Double",
+                    "description": "借款金额"
+                },
+                {
+                    "name": "approved_amount",
+                    "type": "Double",
+                    "description": "核定金额 (财务核减后)"
+                },
+                {
+                    "name": "pre_approval_id",
+                    "type": "String",
+                    "description": "关联的邮件审批ID",
+                    "is_foreign_key": true
+                },
+                {
+                    "name": "status",
+                    "type": "String",
+                    "description": "流程状态"
+                }
+            ]
+        },
+        {
+            "object_type": "MailApproval",
+            "display_name": "邮件前置审批",
+            "description": "线下邮件审批记录，作为借款的前置凭证。",
+            "category": "Evidence",
+            "relationship_notes": "【邮件前置审批】被【CAA申请单】引用，用于核对金额。",
+            "primary_key": "approval_id",
+            "properties": [
+                {
+                    "name": "approval_id",
+                    "type": "String",
+                    "description": "审批ID"
+                },
+                {
+                    "name": "approved_amount",
+                    "type": "Double",
+                    "description": "领导批准的金额上限"
+                },
+                {
+                    "name": "approver_name",
+                    "type": "String",
+                    "description": "审批人"
+                },
+                {
+                    "name": "approval_date",
+                    "type": "DateTime",
+                    "description": "审批日期"
+                },
+                {
+                    "name": "screenshot",
+                    "type": "String",
+                    "description": "截图附件路径"
+                }
+            ]
+        },
+        {
+            "object_type": "LoanChecker",
+            "display_name": "借款校验系统",
+            "description": "自动检查员工是否有未还借款的系统模块。",
+            "category": "System",
+            "relationship_notes": "【借款校验系统】在【CAA申请单】提交时自动触发检查。",
+            "primary_key": "checker_id",
+            "properties": [
+                {
+                    "name": "checker_id",
+                    "type": "String",
+                    "description": "系统ID"
+                },
+                {
+                    "name": "check_type",
+                    "type": "String",
+                    "description": "检查类型: outstanding_loan"
+                }
+            ]
+        },
+        {
+            "object_type": "Invoice",
+            "display_name": "发票",
+            "description": "费用凭证，包含增值税发票、定额发票等。",
+            "category": "Evidence",
+            "relationship_notes": "【发票】被【InvoiceOCR】识别；被【财务专员】核验。",
+            "primary_key": "invoice_id",
+            "properties": [
+                {
+                    "name": "invoice_id",
+                    "type": "String",
+                    "description": "发票ID"
+                },
+                {
+                    "name": "invoice_type",
+                    "type": "String",
+                    "description": "发票类型"
+                },
+                {
+                    "name": "amount",
+                    "type": "Double",
+                    "description": "票面金额"
+                },
+                {
+                    "name": "invoice_date",
+                    "type": "DateTime",
+                    "description": "开票日期"
+                },
+                {
+                    "name": "ocr_verified",
+                    "type": "Boolean",
+                    "description": "OCR识别是否通过"
+                }
+            ]
+        },
+        {
+            "object_type": "InvoiceOCR",
+            "display_name": "发票识别系统",
+            "description": "自动识别和验证发票的OCR系统。",
+            "category": "System",
+            "primary_key": "ocr_id",
+            "properties": [
+                {
+                    "name": "ocr_id",
+                    "type": "String",
+                    "description": "系统ID"
+                },
+                {
+                    "name": "supported_types",
+                    "type": "List<String>",
+                    "description": "支持的发票类型"
+                }
+            ]
+        }
+    ],
+    "logic_rules": [
+        {
+            "rule_id": "rule_outstanding_loan_block",
+            "display_name": "未还借款拦截",
+            "description": "如果员工存在未归还借款，禁止发起新借款申请。",
+            "severity": "high",
+            "type": "validation",
+            "logic_expression": "IF (Employee.outstanding_loan > 0) THEN BLOCK",
+            "on_violation": "BLOCK"
+        },
+        {
+            "rule_id": "rule_amount_consistency",
+            "display_name": "金额一致性校验",
+            "description": "CAA申请金额不得超过邮件前置审批中批准的金额。",
+            "severity": "high",
+            "type": "validation",
+            "logic_expression": "CAA_Application.loan_amount <= MailApproval.approved_amount",
+            "on_violation": "BLOCK"
+        }
+    ],
+    "action_types": [
+        {
+            "action_type": "submit_caa",
+            "display_name": "提交CAA借款申请",
+            "performed_by": "Employee (role_tags: General_User)",
+            "description": "申请人填写借款表单并提交。",
+            "precondition": "已完成邮件前置审批",
+            "postcondition": "触发借款校验，状态变更为'Pending_Approval'",
+            "inputs": [
+                "CAA_Application",
+                "MailApproval"
+            ]
+        },
+        {
+            "action_type": "verify_amount",
+            "display_name": "核对金额",
+            "performed_by": "Employee (role_tags: Finance_Specialist)",
+            "description": "财务专员核对申请金额与邮件审批金额的一致性。",
+            "precondition": "状态为'Finance_Review'",
+            "inputs": [
+                "CAA_Application.loan_amount",
+                "MailApproval.approved_amount"
+            ]
+        },
+        {
+            "action_type": "audit_cut",
+            "display_name": "核减金额",
+            "performed_by": "Employee (role_tags: Finance_Specialist)",
+            "description": "财务专员修改申请金额。",
+            "precondition": "金额有问题",
+            "postcondition": "approved_amount 更新，流程继续",
+            "inputs": [
+                "new_amount",
+                "reason"
+            ]
+        },
+        {
+            "action_type": "return_for_attachment",
+            "display_name": "退回补附件",
+            "performed_by": "Employee (role_tags: Finance_Specialist)",
+            "description": "因缺少发票/合同退回申请人补充。",
+            "precondition": "缺少必要附件",
+            "postcondition": "流程回到申请人，无需领导再次审批"
+        },
+        {
+            "action_type": "reject",
+            "display_name": "驳回申请",
+            "performed_by": "Employee (role_tags: Finance_Specialist)",
+            "description": "因发票类型错误等原因驳回申请。",
+            "precondition": "发票类型错误",
+            "postcondition": "流程回到起点，需重走全流程"
+        },
+        {
+            "action_type": "suspend",
+            "display_name": "挂起申请",
+            "performed_by": "Employee (role_tags: Finance_Specialist)",
+            "description": "金额存疑时暂时挂起申请。",
+            "precondition": "金额存疑或超标",
+            "postcondition": "触发系统消息通知申请人"
+        },
+        {
+            "action_type": "approve",
+            "display_name": "审批通过",
+            "performed_by": "Employee (role_tags: Approver)",
+            "description": "业务领导审批借款申请。",
+            "precondition": "状态为'Pending_Approval'",
+            "postcondition": "状态变更为'Approved'"
+        }
+    ]
+}

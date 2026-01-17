@@ -1,0 +1,2590 @@
+{
+  "status": "success",
+  "segments": [
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个好好，",
+      "start": 0.13,
+      "end": 1.01,
+      "duration": 0.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我们今天被调研的对象是郭迪，",
+      "start": 1.41,
+      "end": 4.135,
+      "duration": 2.725
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "反正你们还得写人名。",
+      "start": 5.59,
+      "end": 6.67,
+      "duration": 1.08
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "行，",
+      "start": 6.95,
+      "end": 7.19,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "这这就随便聊呗。",
+      "start": 7.41,
+      "end": 8.45,
+      "duration": 1.04
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "啊，",
+      "start": 10.57,
+      "end": 10.81,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我我开始啊啊这郭老师就是请您开始讲一下这个审批 BTA 的流程。",
+      "start": 10.93,
+      "end": 16.815,
+      "duration": 5.885
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我审批 BTA 的流程的话，",
+      "start": 17.85,
+      "end": 20.31,
+      "duration": 2.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为现在我们做的项目主要都是呃非客户付费的 BTA 审批。",
+      "start": 20.57,
+      "end": 26.625,
+      "duration": 6.055
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 27.39,
+      "end": 27.53,
+      "duration": 0.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后非客户付费的 BTA 审批呢有呃两种类型吧。",
+      "start": 27.53,
+      "end": 32.83,
+      "duration": 5.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 33.19,
+      "end": 33.43,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第一种类型我先讲简单的场景，",
+      "start": 33.45,
+      "end": 35.95,
+      "duration": 2.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是呃我们出差去参加一些非客户类的这种事情。",
+      "start": 36.25,
+      "end": 43.73,
+      "duration": 7.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说呃我们去参加一些部门的会议，",
+      "start": 43.75,
+      "end": 47.79,
+      "duration": 4.04
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "或者是呃例如说呃上周去参加这个战区队，",
+      "start": 48.27,
+      "end": 52.95,
+      "duration": 4.68
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是公司型的一些呃非客户要求的这种呃自己主动去组织的一些会议吧。",
+      "start": 53.09,
+      "end": 60.63,
+      "duration": 7.54
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这种会走这种 BTA 这种申请。",
+      "start": 60.63,
+      "end": 63.005,
+      "duration": 2.375
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后 BTA 申请的这个场景呢呃我们一般会关注呃审批的时候关注几个点吧。",
+      "start": 64.1,
+      "end": 71.38,
+      "duration": 7.28
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第一个点的话，",
+      "start": 71.62,
+      "end": 72.58,
+      "duration": 0.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是如果是我刚才我说的这个场景的话，",
+      "start": 72.58,
+      "end": 75.38,
+      "duration": 2.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那我第一个我我这个个做第一个审批点的话，",
+      "start": 75.38,
+      "end": 80.76,
+      "duration": 5.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其实我们因为现在呃线下按照部门原来的部门要求，",
+      "start": 80.76,
+      "end": 85.84,
+      "duration": 5.08
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "线下会有一个审批邮件。",
+      "start": 85.94,
+      "end": 88.36,
+      "duration": 2.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就类似于说我这个人呃如果要出差去南京做参加这个战线队，",
+      "start": 88.42,
+      "end": 94.16,
+      "duration": 5.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那可能这个人要提前发一封邮件，",
+      "start": 94.44,
+      "end": 97.04,
+      "duration": 2.6
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "把这个出差的背景目的和大概发销的费用，",
+      "start": 97.38,
+      "end": 101.3,
+      "duration": 3.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后都写清楚。",
+      "start": 101.66,
+      "end": 103.62,
+      "duration": 1.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后这样的话，",
+      "start": 103.92,
+      "end": 104.76,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我他会把这个文件邮件作为附件放在这个 BTA 的这个电子流里面。",
+      "start": 104.76,
+      "end": 110.64,
+      "duration": 5.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后知道我审批的参考的原因。",
+      "start": 110.72,
+      "end": 112.72,
+      "duration": 2.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "他原来为什么增加这个邮件审批的原因，",
+      "start": 113.06,
+      "end": 115.9,
+      "duration": 2.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "是因为增加这个邮件审批呢？",
+      "start": 115.9,
+      "end": 118.06,
+      "duration": 2.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 118.3,
+      "end": 118.54,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为现在的费用管控的比较紧嘛，",
+      "start": 118.82,
+      "end": 120.46,
+      "duration": 1.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所以如果是没增加这个邮件审批，",
+      "start": 120.46,
+      "end": 122.74,
+      "duration": 2.28
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "说明这笔费用用本身是不应该发生的。",
+      "start": 122.74,
+      "end": 125.08,
+      "duration": 2.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后这个时候财务并不会给给这个费用用的这就配置这个预算。",
+      "start": 125.44,
+      "end": 130.2,
+      "duration": 4.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "算这个的话就是呃因为为多领导导哈呃这个这这个是按照领导整体的规矩要求，",
+      "start": 130.2,
+      "end": 137.76,
+      "duration": 7.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有这个邮批。",
+      "start": 137.76,
+      "end": 138.91,
+      "duration": 1.15
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但如果是我个人来批的话，",
+      "start": 138.93,
+      "end": 140.39,
+      "duration": 1.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其实我不要求看邮件也可以。",
+      "start": 140.39,
+      "end": 142.13,
+      "duration": 1.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为我直接看他的出差目的，",
+      "start": 142.27,
+      "end": 143.77,
+      "duration": 1.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我就知道他要干什么啊，",
+      "start": 143.77,
+      "end": 145.21,
+      "duration": 1.44
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所所以是大概是这样一个前提条件。",
+      "start": 145.73,
+      "end": 148.61,
+      "duration": 2.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后另外为什么说必须发个邮件呢？",
+      "start": 148.61,
+      "end": 151.41,
+      "duration": 2.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "现在也有一个情况，",
+      "start": 151.41,
+      "end": 152.53,
+      "duration": 1.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "是因为原来的部门的费用可能只有五百块钱。",
+      "start": 152.53,
+      "end": 156.17,
+      "duration": 3.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是我要新增一个必须必须出差的事情，",
+      "start": 156.41,
+      "end": 159.17,
+      "duration": 2.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我要花五千块钱。",
+      "start": 159.33,
+      "end": 160.85,
+      "duration": 1.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那这四千五是没有系统，",
+      "start": 160.91,
+      "end": 162.39,
+      "duration": 1.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "是没有配置的那没有配置的呢。",
+      "start": 162.39,
+      "end": 164.61,
+      "duration": 2.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 164.91,
+      "end": 165.13,
+      "duration": 0.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "现在的 BTA 审批流里是没有财务运营人员的。",
+      "start": 165.13,
+      "end": 168.65,
+      "duration": 3.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只有就是我作为他的主管或者是我的主管，",
+      "start": 168.89,
+      "end": 172.23,
+      "duration": 3.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是至少最多也就一到两层就可以去审批这个 BTA。",
+      "start": 172.47,
+      "end": 175.99,
+      "duration": 3.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "在这种情况下，",
+      "start": 176.07,
+      "end": 177.09,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "如果没有一个邮件的话，",
+      "start": 177.13,
+      "end": 179.03,
+      "duration": 1.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "运营是得不到他要配置这部分预算的这个信息。",
+      "start": 179.03,
+      "end": 182.79,
+      "duration": 3.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所以他必须走邮件去把这个信息这个这个事情配置起来，",
+      "start": 182.79,
+      "end": 186.71,
+      "duration": 3.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这样的话才能推进下一步啊。",
+      "start": 186.71,
+      "end": 188.69,
+      "duration": 1.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃所以大概是这样一个呃线下，",
+      "start": 189.05,
+      "end": 192.35,
+      "duration": 3.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "先走邮批，",
+      "start": 192.59,
+      "end": 193.43,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "再到线上进行这个电子流审批这样一个过程啊，",
+      "start": 193.57,
+      "end": 197.47,
+      "duration": 3.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我只说现状啊，",
+      "start": 198.56,
+      "end": 199.4,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "未来怎么改，",
+      "start": 199.4,
+      "end": 200.04,
+      "duration": 0.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我不提建议啊。",
+      "start": 200.1,
+      "end": 201.12,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后呃接下来来呢，",
+      "start": 201.44,
+      "end": 203.2,
+      "duration": 1.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那我针对呃刚才说第一个职能场景出差这块。",
+      "start": 203.2,
+      "end": 207.34,
+      "duration": 4.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那我们我到我审批这块的话，",
+      "start": 207.34,
+      "end": 209.92,
+      "duration": 2.58
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我基本上就只是看一下他邮件提的费用和他 GTA 提的费用是不是基本一致啊。",
+      "start": 209.92,
+      "end": 218.02,
+      "duration": 8.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为这里面的话，",
+      "start": 218.06,
+      "end": 219.12,
+      "duration": 1.06
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我也不会说白了，",
+      "start": 219.12,
+      "end": 220.56,
+      "duration": 1.44
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我不会主张去看我只看总金额。",
+      "start": 220.56,
+      "end": 222.66,
+      "duration": 2.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说呃这里面住宿是五千啊，",
+      "start": 222.92,
+      "end": 226.32,
+      "duration": 3.4
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个差旅什么这个转马交通是多少钱等等这些我会看一下这个总金额。",
+      "start": 226.32,
+      "end": 230.96,
+      "duration": 4.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二点我会看一下出差的目的地啊，",
+      "start": 231.24,
+      "end": 234.22,
+      "duration": 2.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃主要就看这两个，",
+      "start": 234.74,
+      "end": 237.08,
+      "duration": 2.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为其他邮件我都看过了，",
+      "start": 237.08,
+      "end": 238.5,
+      "duration": 1.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后基本上就完事了。",
+      "start": 238.6,
+      "end": 239.94,
+      "duration": 1.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这就是 BTA。",
+      "start": 240.72,
+      "end": 241.54,
+      "duration": 0.82
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这第一个场景是说职能体职能部门的啊。",
+      "start": 241.58,
+      "end": 244.46,
+      "duration": 2.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二个的话就是说呃按照项目出差的。",
+      "start": 244.7,
+      "end": 248.02,
+      "duration": 3.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为我们很多交付型项目嘛，",
+      "start": 248.02,
+      "end": 249.74,
+      "duration": 1.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "比如说呃 ERB 项目，",
+      "start": 249.74,
+      "end": 251.66,
+      "duration": 1.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那交付项目出差的话，",
+      "start": 251.74,
+      "end": 253.22,
+      "duration": 1.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那其实项目本身是有自己的。",
+      "start": 253.36,
+      "end": 255.98,
+      "duration": 2.62
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "原来在做预算的时候，",
+      "start": 255.98,
+      "end": 257.24,
+      "duration": 1.26
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有这个差旅预算的那差旅预算。",
+      "start": 257.24,
+      "end": 259.16,
+      "duration": 1.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说做每个人呃，",
+      "start": 259.16,
+      "end": 261.02,
+      "duration": 1.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "或者是有一些固定的人员，",
+      "start": 261.04,
+      "end": 262.68,
+      "duration": 1.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "他这个差旅每个月是做了几。",
+      "start": 263.08,
+      "end": 265.32,
+      "duration": 2.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "举个例子来说，",
+      "start": 265.34,
+      "end": 266.04,
+      "duration": 0.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我去某个项目一个月的话，",
+      "start": 266.04,
+      "end": 268.32,
+      "duration": 2.28
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我差旅费用是八千啊，",
+      "start": 268.32,
+      "end": 270.68,
+      "duration": 2.36
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个八千包含了我的几次 fly back，",
+      "start": 270.68,
+      "end": 274.2,
+      "duration": 3.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "以及我对应的这个酒店住宿的费用。",
+      "start": 274.7,
+      "end": 278.56,
+      "duration": 3.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "再加上我的这个交通和我具体的每个月的差旅补助，",
+      "start": 278.84,
+      "end": 283.54,
+      "duration": 4.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这是我的大概费用组成会在他项目立项的时候把这个做出来。",
+      "start": 283.66,
+      "end": 287.6,
+      "duration": 3.94
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那这个做出来之后呢，",
+      "start": 287.78,
+      "end": 288.94,
+      "duration": 1.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃困难点是现在的 BTA 系统，",
+      "start": 288.94,
+      "end": 293.78,
+      "duration": 4.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "它是没办法直接联动你的项目里的你的差旅预算这个费用的。",
+      "start": 294.06,
+      "end": 298.52,
+      "duration": 4.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所以其实运营一般会每个月呃在月初的时候，",
+      "start": 298.74,
+      "end": 303.86,
+      "duration": 5.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "基于部门的整体的预算，",
+      "start": 303.86,
+      "end": 305.76,
+      "duration": 1.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "再加上你项目本身的差旅预算给你做相应的配置。",
+      "start": 306.08,
+      "end": 310.3,
+      "duration": 4.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这样的话就是你有一个预算池，",
+      "start": 310.76,
+      "end": 312.88,
+      "duration": 2.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后可以刮这笔费用啊，",
+      "start": 313.24,
+      "end": 314.8,
+      "duration": 1.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后跟刚才的流程一样的，",
+      "start": 315.24,
+      "end": 317.58,
+      "duration": 2.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是呃，",
+      "start": 317.58,
+      "end": 318.62,
+      "duration": 1.04
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "原来的部门是要求线上和线下先走个邮邮件，",
+      "start": 319.02,
+      "end": 322.82,
+      "duration": 3.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后这个邮件就是两个作用。",
+      "start": 322.82,
+      "end": 324.8,
+      "duration": 1.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第一还是确定你费用有没有。",
+      "start": 324.8,
+      "end": 326.72,
+      "duration": 1.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二的话，",
+      "start": 326.82,
+      "end": 327.5,
+      "duration": 0.68
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "确定一下你这个当前的这个这个呃，",
+      "start": 327.7,
+      "end": 331.34,
+      "duration": 3.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "费用。",
+      "start": 332.14,
+      "end": 332.46,
+      "duration": 0.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "出差是这个费用是不是包含原来预算的个费用里面。",
+      "start": 332.46,
+      "end": 335.42,
+      "duration": 2.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为这一块的话，",
+      "start": 335.54,
+      "end": 336.5,
+      "duration": 0.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "线上没有看嘛，",
+      "start": 336.68,
+      "end": 337.52,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那只能线下看，",
+      "start": 337.52,
+      "end": 338.36,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "他在邮件里会大概写一下。",
+      "start": 338.64,
+      "end": 340.94,
+      "duration": 2.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说我这个项目原来差的预算是呃八万块啊，",
+      "start": 340.94,
+      "end": 345.26,
+      "duration": 4.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "举个例子哈，",
+      "start": 345.26,
+      "end": 345.96,
+      "duration": 0.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后呃现在的是一月份的话，",
+      "start": 346.12,
+      "end": 348.92,
+      "duration": 2.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "应该是花两万，",
+      "start": 348.92,
+      "end": 350.16,
+      "duration": 1.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后后涉三个人。",
+      "start": 350.42,
+      "end": 351.66,
+      "duration": 1.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 351.84,
+      "end": 352.04,
+      "duration": 0.2
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "每个人的话可能是有两个提前一个呃一个补件啊，",
+      "start": 352.04,
+      "end": 355.64,
+      "duration": 3.6
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "举个例子啊，",
+      "start": 355.64,
+      "end": 356.4,
+      "duration": 0.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后把这几个人同时放在一封邮件里去写这个项目经理，",
+      "start": 356.62,
+      "end": 360.48,
+      "duration": 3.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "写这个油皮。",
+      "start": 360.48,
+      "end": 360.98,
+      "duration": 0.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "写完邮皮之后，",
+      "start": 360.98,
+      "end": 362.239,
+      "duration": 1.259
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我们呃作为他的主观，",
+      "start": 362.239,
+      "end": 363.96,
+      "duration": 1.721
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我就给他批过了，",
+      "start": 363.96,
+      "end": 364.86,
+      "duration": 0.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后抄送给运营这些，",
+      "start": 364.86,
+      "end": 366.66,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我们相当于做了一个基本的备案。",
+      "start": 366.66,
+      "end": 367.98,
+      "duration": 1.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后后面每个人不用单独写文件，",
+      "start": 367.98,
+      "end": 370.62,
+      "duration": 2.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "每个人的话直接把那个作为附件，",
+      "start": 370.62,
+      "end": 372.78,
+      "duration": 2.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后在这里去提报就行了啊。",
+      "start": 372.78,
+      "end": 374.64,
+      "duration": 1.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后我审批的话也是看一眼邮件以及这里面邮件。",
+      "start": 374.64,
+      "end": 378.82,
+      "duration": 4.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说郭迪啊，",
+      "start": 378.82,
+      "end": 380.32,
+      "duration": 1.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "他是呃这这个月月是五千块，",
+      "start": 380.48,
+      "end": 383.86,
+      "duration": 3.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后他整体的费用。",
+      "start": 383.96,
+      "end": 386.02,
+      "duration": 2.06
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那我就看呃，",
+      "start": 386.02,
+      "end": 387.1,
+      "duration": 1.08
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "郭迪提这个差旅是不是跟他项目编码是一致的，",
+      "start": 387.18,
+      "end": 390.58,
+      "duration": 3.4
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是他项目编码和 UP 是不是一致的。",
+      "start": 390.66,
+      "end": 392.92,
+      "duration": 2.26
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 392.98,
+      "end": 393.08,
+      "duration": 0.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是编码我记不住啊，",
+      "start": 393.08,
+      "end": 394.06,
+      "duration": 0.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我主要看项目名称跟人是不是一呃，",
+      "start": 394.06,
+      "end": 396.12,
+      "duration": 2.06
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "对应的。",
+      "start": 396.12,
+      "end": 396.68,
+      "duration": 0.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二个的话就是这个人的出差目的地以及他这个出差的费用啊。",
+      "start": 396.84,
+      "end": 400.52,
+      "duration": 3.68
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "另外一个小的细节就是因为我们这些项目的是有差旅补助的嘛。",
+      "start": 400.7,
+      "end": 404.42,
+      "duration": 3.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那要看一下差旅补助的金额，",
+      "start": 404.54,
+      "end": 406.46,
+      "duration": 1.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为如果常拆的话，",
+      "start": 406.84,
+      "end": 408.44,
+      "duration": 1.6
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "会有个每个月的一个固定金额，",
+      "start": 408.64,
+      "end": 410.9,
+      "duration": 2.26
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我就不说具体多少金额了，",
+      "start": 410.9,
+      "end": 412.1,
+      "duration": 1.2
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有固定金额的一个一个钱。",
+      "start": 412.1,
+      "end": 413.9,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那这个钱的话也要呃重点看一下啊。",
+      "start": 414.2,
+      "end": 416.86,
+      "duration": 2.66
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 417.77,
+      "end": 418.01,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所以 TBTA 大概就是这样一个审批的关注点啊，",
+      "start": 418.31,
+      "end": 423.46,
+      "duration": 5.15
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "大概这样一个情况。",
+      "start": 423.54,
+      "end": 424.435,
+      "duration": 0.895
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "那其他的像这些具体的那些细项什么东西，",
+      "start": 429.91,
+      "end": 434.08,
+      "duration": 4.17
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "比如说需要单独看的没有呃，",
+      "start": 435.4,
+      "end": 437.5,
+      "duration": 2.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为呃看项目基本上就带出了项名称嘛。",
+      "start": 437.78,
+      "end": 441.92,
+      "duration": 4.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为因为管的项目没那么多哈，",
+      "start": 441.92,
+      "end": 443.94,
+      "duration": 2.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "管的项目一看项名称，",
+      "start": 444.0,
+      "end": 445.48,
+      "duration": 1.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "它就自动会关联收益部门嘛基本上就扫一眼，",
+      "start": 445.76,
+      "end": 449.14,
+      "duration": 3.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就知道是不是正确的，",
+      "start": 449.14,
+      "end": 450.3,
+      "duration": 1.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "不会特别细的看，",
+      "start": 450.3,
+      "end": 451.3,
+      "duration": 1.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为基本上都是很清楚的。",
+      "start": 451.3,
+      "end": 452.78,
+      "duration": 1.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二的话就是看出差的目的，",
+      "start": 452.96,
+      "end": 455.78,
+      "duration": 2.82
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为有的时候可能邮件多，",
+      "start": 456.3,
+      "end": 457.82,
+      "duration": 1.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有时候甚至可能会快的时候不打开附件。",
+      "start": 458.12,
+      "end": 460.46,
+      "duration": 2.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后因为邮件你在脑子里嘛，",
+      "start": 460.9,
+      "end": 462.56,
+      "duration": 1.66
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你就不没必要打开附件。",
+      "start": 462.56,
+      "end": 463.92,
+      "duration": 1.36
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后这样的话，",
+      "start": 464.14,
+      "end": 464.86,
+      "duration": 0.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你就是看一下出差的目的是不是跟你印象中是一致的啊，",
+      "start": 464.86,
+      "end": 468.72,
+      "duration": 3.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个是有一个判断的啊，",
+      "start": 468.86,
+      "end": 470.365,
+      "duration": 1.505
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "然后底下那些形象的什么差旅补助啊，",
+      "start": 472.17,
+      "end": 474.73,
+      "duration": 2.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "单差旅补助刚才说了差旅补助要看的。",
+      "start": 474.73,
+      "end": 477.15,
+      "duration": 2.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "如果你差旅补助不是涉及到长拆补助嘛，",
+      "start": 477.19,
+      "end": 480.17,
+      "duration": 2.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "主要是啊然后如果是短拆补助的话，",
+      "start": 480.17,
+      "end": 483.235,
+      "duration": 3.065
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "大概扫一眼就是看总金额不看那么细。",
+      "start": 484.24,
+      "end": 487.04,
+      "duration": 2.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "比如说他出差了十五天，",
+      "start": 487.08,
+      "end": 489.2,
+      "duration": 2.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "每天五十块钱，",
+      "start": 489.22,
+      "end": 490.02,
+      "duration": 0.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我不会说五十，",
+      "start": 490.02,
+      "end": 490.86,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "再乘以十五，",
+      "start": 490.86,
+      "end": 491.44,
+      "duration": 0.58
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我再去算一下，",
+      "start": 491.44,
+      "end": 492.12,
+      "duration": 0.68
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "不会做这个事情啊。",
+      "start": 492.12,
+      "end": 493.935,
+      "duration": 1.815
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "那常开这里边还有要求，",
+      "start": 497.06,
+      "end": 499.14,
+      "duration": 2.08
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "比如说原来的那些像什么合同，",
+      "start": 499.82,
+      "end": 504.95,
+      "duration": 5.13
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "那些东西也也也都有呗，",
+      "start": 505.09,
+      "end": 506.97,
+      "duration": 1.88
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "是吧？",
+      "start": 506.97,
+      "end": 507.25,
+      "duration": 0.28
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "附件儿什么的长那个常拆补助，",
+      "start": 507.25,
+      "end": 511.05,
+      "duration": 3.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你最大码主要就油皮里，",
+      "start": 511.09,
+      "end": 512.63,
+      "duration": 1.54
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就油批里都有。",
+      "start": 512.63,
+      "end": 513.43,
+      "duration": 0.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为你常拆补助是在你立项的时候，",
+      "start": 513.43,
+      "end": 515.23,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "给他都含预算嘛。",
+      "start": 515.23,
+      "end": 516.57,
+      "duration": 1.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后你最后油批的时候，",
+      "start": 516.57,
+      "end": 517.75,
+      "duration": 1.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "一封就把那个呃几个月或者当月的这个长拆补助都写在里面了，",
+      "start": 517.75,
+      "end": 521.91,
+      "duration": 4.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "所以默认的就是有这个常差补助嘛。",
+      "start": 521.91,
+      "end": 523.99,
+      "duration": 2.08
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "哎，",
+      "start": 524.05,
+      "end": 524.17,
+      "duration": 0.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "对，",
+      "start": 524.17,
+      "end": 524.35,
+      "duration": 0.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但常拆补助一般会看，",
+      "start": 524.35,
+      "end": 525.53,
+      "duration": 1.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "一般常拆补助会大概就一个细节点，",
+      "start": 525.81,
+      "end": 527.75,
+      "duration": 1.94
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是你提的出差的日期是不是一个月或者超过一个月。",
+      "start": 527.75,
+      "end": 531.41,
+      "duration": 3.66
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "如果你提的出差就是十五天，",
+      "start": 531.81,
+      "end": 533.61,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你提个偿拆补助这种不行啊，",
+      "start": 533.85,
+      "end": 535.59,
+      "duration": 1.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就这个这个小的细节对这个判定规则吧。",
+      "start": 536.29,
+      "end": 539.945,
+      "duration": 3.655
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后另外的话就是呃提一个审批点，",
+      "start": 545.76,
+      "end": 548.88,
+      "duration": 3.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "一般的话因为为了不耽误时间的话，",
+      "start": 548.96,
+      "end": 551.74,
+      "duration": 2.78
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "基本上大概一天就是三次吧。",
+      "start": 551.82,
+      "end": 553.7,
+      "duration": 1.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "反正当是有人催，",
+      "start": 553.96,
+      "end": 554.92,
+      "duration": 0.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是加速看一下，",
+      "start": 554.92,
+      "end": 556.2,
+      "duration": 1.28
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "一般就是呃早中晚上大概这个借款的那个啊。",
+      "start": 556.2,
+      "end": 560.89,
+      "duration": 4.69
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "对，",
+      "start": 560.97,
+      "end": 561.17,
+      "duration": 0.2
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有涉及到借款也是跟油皮保持一致。",
+      "start": 561.17,
+      "end": 563.29,
+      "duration": 2.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为呃，",
+      "start": 563.41,
+      "end": 564.39,
+      "duration": 0.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "借款会看一眼油批里需要体现借款吗？",
+      "start": 564.65,
+      "end": 567.35,
+      "duration": 2.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "不不会，",
+      "start": 567.49,
+      "end": 568.27,
+      "duration": 0.78
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是因为借款金额要慎重一点，",
+      "start": 568.37,
+      "end": 570.27,
+      "duration": 1.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只是慎重一点。",
+      "start": 570.43,
+      "end": 571.13,
+      "duration": 0.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "油批里不会写借款，",
+      "start": 571.13,
+      "end": 572.11,
+      "duration": 0.98
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "像华爱记，",
+      "start": 572.35,
+      "end": 573.67,
+      "duration": 1.32
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "他们现在应该客户付费的都不允许借款，",
+      "start": 573.67,
+      "end": 576.51,
+      "duration": 2.84
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "客户会的对。",
+      "start": 576.93,
+      "end": 577.95,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "然后这个现在如果咱们要批的话，",
+      "start": 578.09,
+      "end": 581.35,
+      "duration": 3.26
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "就是借款在你这会卡吗？",
+      "start": 581.35,
+      "end": 585.49,
+      "duration": 4.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "会卡吗？",
+      "start": 585.57,
+      "end": 586.21,
+      "duration": 0.64
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "不会不会卡的是吧？",
+      "start": 586.35,
+      "end": 587.89,
+      "duration": 1.54
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只要在项目预算内不卡，",
+      "start": 587.89,
+      "end": 589.245,
+      "duration": 1.355
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为他咱们公司不能有规则嘛。",
+      "start": 590.76,
+      "end": 592.46,
+      "duration": 1.7
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只要是你在那个呃，",
+      "start": 592.46,
+      "end": 594.28,
+      "duration": 1.82
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是类似于说你借款有商品没还或多少钱没还，",
+      "start": 595.52,
+      "end": 598.16,
+      "duration": 2.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "他自动不让你去借嘛，",
+      "start": 598.16,
+      "end": 599.4,
+      "duration": 1.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那个就不在我这含了系统，",
+      "start": 599.5,
+      "end": 600.72,
+      "duration": 1.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "自己规则掉了，",
+      "start": 600.72,
+      "end": 601.54,
+      "duration": 0.82
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但我这呃不卡，",
+      "start": 601.54,
+      "end": 603.54,
+      "duration": 2.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是就是因为现在不管那么多人人嘛，",
+      "start": 603.9,
+      "end": 605.7,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是现就以前是借款是不卡的，",
+      "start": 605.7,
+      "end": 607.94,
+      "duration": 2.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "借借款人呃，",
+      "start": 607.94,
+      "end": 608.72,
+      "duration": 0.78
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是借款有几种有借款情况啊，",
+      "start": 609.14,
+      "end": 612.36,
+      "duration": 3.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这我我再补充一种。",
+      "start": 612.36,
+      "end": 613.6,
+      "duration": 1.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "另外一的话就是呃，",
+      "start": 613.6,
+      "end": 615.02,
+      "duration": 1.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "除了我刚才说的这就是差旅嘛。",
+      "start": 615.52,
+      "end": 617.4,
+      "duration": 1.88
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "另外还有一个，",
+      "start": 617.4,
+      "end": 618.4,
+      "duration": 1.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是不是在这儿哈，",
+      "start": 618.4,
+      "end": 619.74,
+      "duration": 1.34
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是呃有的时候对员工他类似于说那个我们那个有个打官司的人，",
+      "start": 619.74,
+      "end": 625.76,
+      "duration": 6.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "杨杰就是他不是要经常做诉讼嘛，",
+      "start": 625.76,
+      "end": 628.26,
+      "duration": 2.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "诉讼要垫一些，",
+      "start": 628.38,
+      "end": 629.48,
+      "duration": 1.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个就是诉讼费给律所，",
+      "start": 629.48,
+      "end": 631.88,
+      "duration": 2.4
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "可能涉及到几万块钱，",
+      "start": 631.9,
+      "end": 632.88,
+      "duration": 0.98
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那这个时候会借款，",
+      "start": 632.88,
+      "end": 634.38,
+      "duration": 1.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那这个借款肯定要 UP 的单独去看。",
+      "start": 634.38,
+      "end": 636.54,
+      "duration": 2.16
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但这个是不是在 BTA，",
+      "start": 636.64,
+      "end": 639.04,
+      "duration": 2.4
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我不 BT，",
+      "start": 639.04,
+      "end": 639.82,
+      "duration": 0.78
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "应该是差旅吧。",
+      "start": 639.82,
+      "end": 640.42,
+      "duration": 0.6
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那应该不是，",
+      "start": 640.42,
+      "end": 640.9,
+      "duration": 0.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那应该对员工付款啊，",
+      "start": 640.9,
+      "end": 642.2,
+      "duration": 1.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有个有个申请啊，",
+      "start": 642.2,
+      "end": 643.14,
+      "duration": 0.94
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其他借款申请吧，",
+      "start": 643.14,
+      "end": 643.98,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "可能是啊 CAA 是吧？",
+      "start": 643.98,
+      "end": 645.9,
+      "duration": 1.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那个不走这儿啊，",
+      "start": 645.9,
+      "end": 646.8,
+      "duration": 0.9
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "有个问题，",
+      "start": 646.8,
+      "end": 647.42,
+      "duration": 0.62
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "额外的那个那个单独借款的，",
+      "start": 647.42,
+      "end": 649.64,
+      "duration": 2.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为那个是呃，",
+      "start": 649.64,
+      "end": 651.36,
+      "duration": 1.72
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "特效那个流程跟这个当前调研的就没有关系，",
+      "start": 651.38,
+      "end": 654.8,
+      "duration": 3.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那就不提这个了。",
+      "start": 654.8,
+      "end": 655.755,
+      "duration": 0.955
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "行呗，",
+      "start": 660.34,
+      "end": 660.74,
+      "duration": 0.4
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "大家看 BPA 还有啥问题吗？",
+      "start": 660.76,
+      "end": 663.02,
+      "duration": 2.26
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "审批的也可以说诉求吗？",
+      "start": 663.04,
+      "end": 673.435,
+      "duration": 10.395
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "痛点的话就是我刚才提了，",
+      "start": 674.81,
+      "end": 677.01,
+      "duration": 2.2
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其实像部门的这种就是非项目类的出差，",
+      "start": 677.43,
+      "end": 682.47,
+      "duration": 5.04
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就类似于刚才说去战军队或就这个我觉得线下的油批意义不大，",
+      "start": 682.53,
+      "end": 687.17,
+      "duration": 4.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只是缺少预算这个问题需要怎么快速的通通知到财务，",
+      "start": 687.65,
+      "end": 691.33,
+      "duration": 3.68
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "帮我去给我配这个预算。",
+      "start": 691.33,
+      "end": 692.89,
+      "duration": 1.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我到底是这个工作流还这个邮件啊，",
+      "start": 693.37,
+      "end": 695.37,
+      "duration": 2.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我觉得形式不重要。",
+      "start": 695.77,
+      "end": 697.09,
+      "duration": 1.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是有时有些有些时候可能是有些财务是不给你配的。",
+      "start": 697.09,
+      "end": 700.47,
+      "duration": 3.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "前期因为现在管的严，",
+      "start": 700.61,
+      "end": 701.75,
+      "duration": 1.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就部门可能就五千块预算，",
+      "start": 701.89,
+      "end": 703.25,
+      "duration": 1.36
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你多了就不够用了，",
+      "start": 703.47,
+      "end": 704.59,
+      "duration": 1.12
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但这个事不得不出差。",
+      "start": 704.59,
+      "end": 705.61,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "嗯，",
+      "start": 705.95,
+      "end": 706.17,
+      "duration": 0.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "现在这个通道是没有的，",
+      "start": 706.17,
+      "end": 707.47,
+      "duration": 1.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就需要人工去通知啊，",
+      "start": 707.79,
+      "end": 709.35,
+      "duration": 1.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "或者邮件转发发通知，",
+      "start": 709.35,
+      "end": 710.61,
+      "duration": 1.26
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "会有时效性的问题。",
+      "start": 710.61,
+      "end": 711.65,
+      "duration": 1.04
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "第二个呢，",
+      "start": 711.97,
+      "end": 712.45,
+      "duration": 0.48
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "刚才提到了我项目的预算跟这里面的这个配置的预算是两码事。",
+      "start": 712.45,
+      "end": 717.53,
+      "duration": 5.08
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我这里面剩余的预算，",
+      "start": 717.53,
+      "end": 718.99,
+      "duration": 1.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "只是说我这个编码下在财务或者运营这个报这个这个提差提差者这个系统剩多少钱。",
+      "start": 718.99,
+      "end": 724.77,
+      "duration": 5.78
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但并不说这个项目里你花了多少钱，",
+      "start": 724.95,
+      "end": 727.09,
+      "duration": 2.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "可以控了多少钱，",
+      "start": 727.09,
+      "end": 727.95,
+      "duration": 0.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "看了看到不了关联关系。",
+      "start": 728.25,
+      "end": 729.83,
+      "duration": 1.58
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其实我们更关注的是你这个项目，",
+      "start": 729.83,
+      "end": 732.69,
+      "duration": 2.86
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "原来你就做了五万块钱差的预算。",
+      "start": 732.69,
+      "end": 734.305,
+      "duration": 1.615
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后每个月例如说是多少钱，",
+      "start": 734.66,
+      "end": 736.24,
+      "duration": 1.58
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你就是分阶段授予。",
+      "start": 736.32,
+      "end": 737.54,
+      "duration": 1.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后你授予之后，",
+      "start": 737.58,
+      "end": 738.42,
+      "duration": 0.84
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你花没花钞花多少，",
+      "start": 738.42,
+      "end": 739.78,
+      "duration": 1.36
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "这个是更关注的。",
+      "start": 740.0,
+      "end": 741.095,
+      "duration": 1.095
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其实是基于这个来的。",
+      "start": 741.93,
+      "end": 743.31,
+      "duration": 1.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为毕竟是一个 fp 项目下的差旅预算控制啊，",
+      "start": 743.31,
+      "end": 747.61,
+      "duration": 4.3
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我觉得这个两个两类场景分别看了没了，",
+      "start": 747.65,
+      "end": 753.345,
+      "duration": 5.695
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "大家也能。",
+      "start": 754.87,
+      "end": 755.455,
+      "duration": 0.585
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "嗯，",
+      "start": 756.49,
+      "end": 756.765,
+      "duration": 0.275
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "那除了刚才提到的嗯非项目类的内容需要邮件之外，",
+      "start": 759.35,
+      "end": 765.37,
+      "duration": 6.02
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "项目类的其实都不需要吧。",
+      "start": 765.57,
+      "end": 767.03,
+      "duration": 1.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 767.51,
+      "end": 767.75,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "什么项目类的，",
+      "start": 767.83,
+      "end": 768.73,
+      "duration": 0.9
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "就项目类的出差，",
+      "start": 768.73,
+      "end": 769.79,
+      "duration": 1.06
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "项目类的出差，",
+      "start": 770.33,
+      "end": 771.35,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "我需需要邮件。",
+      "start": 771.73,
+      "end": 772.65,
+      "duration": 0.92
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我刚才说是需要邮件了。",
+      "start": 772.65,
+      "end": 773.87,
+      "duration": 1.22
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是你说如果你未边未来改变新的模式了，",
+      "start": 773.87,
+      "end": 776.59,
+      "duration": 2.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你都可以是跟什么项目项，",
+      "start": 776.59,
+      "end": 779.77,
+      "duration": 3.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "控系统里的财务数据都打通了让我知知这个可可能我跳转或者有什么提示之类，",
+      "start": 779.77,
+      "end": 784.91,
+      "duration": 5.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "让我看到这个项目。",
+      "start": 784.91,
+      "end": 786.29,
+      "duration": 1.38
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就刚才我就讲几种场景嘛，",
+      "start": 786.29,
+      "end": 787.87,
+      "duration": 1.58
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我项目原来是五万块钱，",
+      "start": 787.87,
+      "end": 789.15,
+      "duration": 1.28
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "费用一月是多少，",
+      "start": 789.15,
+      "end": 790.11,
+      "duration": 0.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "二月三月多少，",
+      "start": 790.11,
+      "end": 791.07,
+      "duration": 0.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后都还有哪些人有这个申请东西，",
+      "start": 791.07,
+      "end": 792.81,
+      "duration": 1.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你就让我这个线联清楚了，",
+      "start": 792.81,
+      "end": 794.31,
+      "duration": 1.5
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "你就帮帮判断断了，",
+      "start": 794.31,
+      "end": 795.31,
+      "duration": 1.0
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那我就不用做这个判断了。",
+      "start": 795.31,
+      "end": 796.83,
+      "duration": 1.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "因为现在我是线下判断的嘛，",
+      "start": 796.95,
+      "end": 798.51,
+      "duration": 1.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "邮件去审批嘛，",
+      "start": 798.71,
+      "end": 799.89,
+      "duration": 1.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "它是个独立系统吧。",
+      "start": 803.14,
+      "end": 804.16,
+      "duration": 1.02
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那 BTA 嗯其他人，",
+      "start": 804.16,
+      "end": 809.685,
+      "duration": 5.525
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "那目前线下线上协同只有刚才那说的一种情况的邮件涉及到嗯费用的问题，",
+      "start": 812.33,
+      "end": 817.57,
+      "duration": 5.24
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "对吧？",
+      "start": 817.57,
+      "end": 817.78,
+      "duration": 0.21
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "对项目费用对，",
+      "start": 818.56,
+      "end": 820.3,
+      "duration": 1.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其他没有了，",
+      "start": 820.34,
+      "end": 821.06,
+      "duration": 0.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "其他我不会看。",
+      "start": 821.18,
+      "end": 823.7,
+      "duration": 2.52
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "但是我觉得有可能在报销或什么时候。",
+      "start": 823.78,
+      "end": 827.2,
+      "duration": 3.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 827.86,
+      "end": 828.04,
+      "duration": 0.18
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是例如说哈我邮批的时候，",
+      "start": 828.04,
+      "end": 829.78,
+      "duration": 1.74
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我举个例子，",
+      "start": 829.96,
+      "end": 830.6,
+      "duration": 0.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "刚才我说线下的流程会有人参加附加流程进来。",
+      "start": 830.6,
+      "end": 834.26,
+      "duration": 3.66
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说我刚才说了那个项目那里边，",
+      "start": 834.26,
+      "end": 836.36,
+      "duration": 2.1
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我认为应该是 OK 的。",
+      "start": 836.66,
+      "end": 838.28,
+      "duration": 1.62
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "呃，",
+      "start": 838.56,
+      "end": 838.8,
+      "duration": 0.24
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "例如说这个五千块钱呃，",
+      "start": 838.84,
+      "end": 841.26,
+      "duration": 2.42
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "是他就这次申请的邮邮批嘛，",
+      "start": 841.28,
+      "end": 843.04,
+      "duration": 1.76
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "然后他现在没有费用了，",
+      "start": 843.04,
+      "end": 845.0,
+      "duration": 1.96
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我转给那个我们的运营运营。",
+      "start": 845.0,
+      "end": 846.8,
+      "duration": 1.8
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我说你把这五千块钱费用给他配置置下下运运营，",
+      "start": 846.8,
+      "end": 850.06,
+      "duration": 3.26
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "可能根根据 AES 里面他整个项目的差旅的实际情况和什么会我我反说这个不合理，",
+      "start": 850.14,
+      "end": 856.6,
+      "duration": 6.46
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "不能给配配用这种情况，",
+      "start": 856.6,
+      "end": 858.14,
+      "duration": 1.54
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "特殊的异常情况出现做费用分歧啊呃是你的费用分析。",
+      "start": 858.4,
+      "end": 864.48,
+      "duration": 6.08
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "我看他意思肯定要就看项目水益对对看项目水益项目收益。",
+      "start": 864.48,
+      "end": 868.46,
+      "duration": 3.98
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "但是你在你那只看邮，",
+      "start": 870.8,
+      "end": 872.0,
+      "duration": 1.2
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "先别人还要看什么，",
+      "start": 872.0,
+      "end": 873.04,
+      "duration": 1.04
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "你就不清楚了，",
+      "start": 873.04,
+      "end": 873.76,
+      "duration": 0.72
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "对吧？",
+      "start": 873.76,
+      "end": 874.36,
+      "duration": 0.6
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "别人知道配预算的时候，",
+      "start": 874.36,
+      "end": 875.92,
+      "duration": 1.56
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "那个呃对他你说那个运营，",
+      "start": 875.92,
+      "end": 879.24,
+      "duration": 3.32
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "我觉得你可以单独再问他一下。",
+      "start": 879.24,
+      "end": 880.88,
+      "duration": 1.64
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是如果是要调研研，",
+      "start": 880.88,
+      "end": 882.02,
+      "duration": 1.14
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "就是按照那个本人本人去再了解一下。",
+      "start": 882.02,
+      "end": 884.985,
+      "duration": 2.965
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "我没有呢 n 到 EC 了。",
+      "start": 885.83,
+      "end": 889.51,
+      "duration": 3.68
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "好，",
+      "start": 889.59,
+      "end": 889.895,
+      "duration": 0.305
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "没有问题。",
+      "start": 890.88,
+      "end": 891.62,
+      "duration": 0.74
+    },
+    {
+      "speaker_id": "speaker_1",
+      "text": "那我们叫 EC，",
+      "start": 891.78,
+      "end": 892.815,
+      "duration": 1.035
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "稍等一下，",
+      "start": 894.33,
+      "end": 894.83,
+      "duration": 0.5
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "我把这个保存一下，",
+      "start": 894.83,
+      "end": 896.195,
+      "duration": 1.365
+    },
+    {
+      "speaker_id": "speaker_0",
+      "text": "苹果充电头老的那就是就是这个我的有充电宝和数量呢，",
+      "start": 899.3,
+      "end": 907.085,
+      "duration": 7.785
+    },
+    {
+      "speaker_id": "speaker_2",
+      "text": "补充一下。",
+      "start": 915.82,
+      "end": 916.445,
+      "duration": 0.625
+    }
+  ],
+  "total_duration": 916.445,
+  "speaker_count": 3
+}

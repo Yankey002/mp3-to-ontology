@@ -1,0 +1,73 @@
+@startuml
+title CAA (其他借款申请) - 状态流转图
+skinparam state {
+  BackgroundColor White
+  BorderColor #2C3E50
+  ArrowColor #2C3E50
+  BackgroundColor<<Start>> LightBlue
+  BackgroundColor<<Finish>> LightGreen
+  BackgroundColor<<Warning>> MistyRose
+  BackgroundColor<<Wait>> Wheat
+}
+
+state "草稿 (Draft)" as Draft <<Start>>
+state "待审批 (Pending Approval)" as Pending
+state "财务审核中 (Finance Review)" as Finance
+state "已支付 (Paid)" as Paid <<Finish>>
+state "已驳回 (Rejected)" as Rejected <<Warning>>
+state "退回补附件 (Returned for Attachment)" as ReturnAttach <<Wait>>
+state "挂起 (Suspended)" as Suspended <<Wait>>
+
+[*] --> Draft
+
+Draft --> Pending : 提交 (Submit)\n[角色: Employee]\n<color:red>规则: 无未还借款(R_CAA_001)</color>
+
+Pending --> Finance : 领导审批 (Approve)\n[角色: Approver]
+
+state Finance {
+    state "资金核查" as Check
+    state "金额核减" as Reduce
+    
+    [*] -> Check
+    Check -> Reduce : 核减操作\n[角色: FinanceReviewer]
+    Reduce -> Check : 更新金额
+}
+
+Finance --> Paid : 财务通过 (Pass)\n[角色: FinanceReviewer]\n条件: 金额一致 && 附件齐全
+
+'--- 异常流程 ---
+
+Finance --> ReturnAttach : 退回补附件 (Return)\n[角色: FinanceReviewer]
+note right on link
+  说明: 仅补充材料
+  状态变为'退回补附件'
+end note
+
+ReturnAttach --> Finance : 补全材料 (Resubmit)\n[角色: Employee]
+note right on link
+  <b:color:red>关键路径:</b:color>
+  直接回到财务节点
+  **无需**重走领导审批
+end note
+
+Finance --> Rejected : 驳回/退回 (Reject)\n[角色: FinanceReviewer]
+note left on link
+  说明: 发票错误/严重违规
+  状态变为'已驳回'
+end note
+
+Rejected --> Draft : 重新发起 (Restart)
+note left on link
+  需从头修正数据
+  重新走全流程
+end note
+
+Finance --> Suspended : 挂起 (Suspend)\n[角色: FinanceReviewer]
+note bottom on link
+  触发 NotificationService
+  通知员工解释问题
+end note
+
+Suspended --> Finance : 问题解决 (Resume)
+
+@enduml

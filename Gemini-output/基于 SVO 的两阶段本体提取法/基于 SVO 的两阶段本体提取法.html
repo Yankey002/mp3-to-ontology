@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基于 SVO 的两阶段本体提取法 | AI Ontology Engineering</title>
+  <meta name="description" content="从非结构化对话到严谨系统设计的标准工作流。通过引入中间层表示，彻底解决 AI 在实体归属上的逻辑幻觉。">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --blue-100: #dbeafe;
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-800: #1e40af;
+      --purple-100: #f3e8ff;
+      --purple-400: #c084fc;
+      --purple-500: #a855f7;
+      --purple-600: #9333ea;
+      --emerald-100: #d1fae5;
+      --emerald-200: #a7f3d0;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-800: #065f46;
+      --amber-500: #f59e0b;
+      --amber-800: #92400e;
+      --red-50: #fef2f2;
+      --red-200: #fecaca;
+      --red-800: #991b1b;
+      --green-400: #4ade80;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background-color: var(--blue-100);
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Header */
+    header {
+      background: white;
+      border-bottom: 1px solid var(--slate-200);
+      padding: 2rem 0;
+    }
+
+    .container {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .header-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-badge span {
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    .header-description {
+      font-size: 1.125rem;
+      color: var(--slate-600);
+      max-width: 650px;
+      line-height: 1.75;
+    }
+
+    .header-description b {
+      color: var(--slate-800);
+    }
+
+    /* Main */
+    main {
+      padding: 3rem 0;
+    }
+
+    /* Problem Statement */
+    .problem-section {
+      background: white;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .problem-section {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .problem-card {
+      flex: 1;
+    }
+
+    .problem-divider {
+      display: none;
+      width: 1px;
+      background: var(--slate-200);
+      align-self: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .problem-divider {
+        display: block;
+      }
+    }
+
+    .problem-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .problem-card p {
+      color: var(--slate-600);
+      margin-bottom: 1rem;
+    }
+
+    .problem-card b {
+      color: var(--slate-800);
+    }
+
+    .code-example {
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+    }
+
+    .code-error {
+      background: var(--red-50);
+      color: var(--red-800);
+      border: 1px solid var(--red-200);
+    }
+
+    .code-success {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      border: 1px solid var(--emerald-200);
+    }
+
+    /* Pipeline Navigation */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pipeline-card {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      border: 2px solid var(--slate-200);
+      background: var(--slate-50);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pipeline-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--slate-300);
+    }
+
+    .pipeline-card.active {
+      border-color: var(--blue-500);
+      background: white;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      transform: scale(1.03);
+      z-index: 10;
+    }
+
+    .pipeline-card.active.purple {
+      border-color: var(--purple-500);
+    }
+
+    .pipeline-card.active.emerald {
+      border-color: var(--emerald-500);
+    }
+
+    .pipeline-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      background: var(--slate-200);
+      color: var(--slate-400);
+      transition: all 0.3s ease;
+    }
+
+    .pipeline-card.active .pipeline-icon {
+      background: var(--blue-100);
+      color: var(--blue-600);
+    }
+
+    .pipeline-card.active.purple .pipeline-icon {
+      background: var(--purple-100);
+      color: var(--purple-600);
+    }
+
+    .pipeline-card.active.emerald .pipeline-icon {
+      background: var(--emerald-100);
+      color: var(--emerald-600);
+    }
+
+    .pipeline-title {
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin-bottom: 0.25rem;
+      color: var(--slate-500);
+      transition: color 0.3s ease;
+    }
+
+    .pipeline-card.active .pipeline-title {
+      color: var(--slate-900);
+    }
+
+    .pipeline-subtitle {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+      margin-bottom: 0.5rem;
+    }
+
+    .pipeline-description {
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    .pipeline-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--blue-500);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .pipeline-card.active .pipeline-indicator {
+      transform: scaleX(1);
+    }
+
+    .pipeline-card.active.purple .pipeline-indicator {
+      background: var(--purple-500);
+    }
+
+    .pipeline-card.active.emerald .pipeline-indicator {
+      background: var(--emerald-500);
+    }
+
+    /* Demo Area */
+    .demo-container {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      margin-bottom: 4rem;
+    }
+
+    .demo-header {
+      background: var(--slate-900);
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--slate-800);
+    }
+
+    .demo-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--slate-400);
+    }
+
+    .demo-header-left span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+    }
+
+    .demo-step-badge {
+      padding: 0.25rem 0.5rem;
+      background: var(--slate-800);
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .demo-content {
+      padding: 2rem;
+      background: var(--slate-50);
+    }
+
+    .demo-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-height: 400px;
+    }
+
+    @media (min-width: 768px) {
+      .demo-flex {
+        flex-direction: row;
+      }
+    }
+
+    .code-block {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-block-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      padding: 0 0.25rem;
+      color: var(--slate-600);
+    }
+
+    .code-block-label.blue {
+      color: var(--blue-600);
+    }
+
+    .code-block-label.purple {
+      color: var(--purple-600);
+    }
+
+    .code-block-label.emerald {
+      color: var(--emerald-600);
+    }
+
+    .code-block-content {
+      background: var(--slate-900);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      flex: 1;
+      overflow: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--slate-300);
+    }
+
+    .code-block-content pre {
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .demo-arrow {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .demo-arrow {
+        width: 48px;
+      }
+    }
+
+    .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-100);
+      color: var(--blue-600);
+    }
+
+    .arrow-circle.purple {
+      background: var(--purple-100);
+      color: var(--purple-600);
+    }
+
+    .arrow-circle.emerald {
+      background: var(--emerald-100);
+      color: var(--emerald-600);
+    }
+
+    .arrow-text {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate-400);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .arrow-text {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Rules Section */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 1.5rem;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .rule-card {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      border-left: 4px solid;
+    }
+
+    .rule-card.law {
+      background: var(--blue-100);
+      border-color: var(--blue-500);
+    }
+
+    .rule-card.warning {
+      background: #fffbeb;
+      border-color: var(--amber-500);
+    }
+
+    .rule-card h4 {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .rule-card.law h4 {
+      color: var(--blue-800);
+    }
+
+    .rule-card.warning h4 {
+      color: var(--amber-800);
+    }
+
+    .rule-formula {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .rule-explanation {
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    /* Prompt Guide */
+    .prompt-section {
+      background: var(--slate-900);
+      border-radius: 1rem;
+      padding: 2rem;
+      color: var(--slate-300);
+    }
+
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prompt-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .prompt-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .prompt-card h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+
+    .prompt-card h3.blue {
+      color: #60a5fa;
+    }
+
+    .prompt-card h3.purple {
+      color: var(--purple-400);
+    }
+
+    .prompt-content {
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.75;
+    }
+
+    .prompt-content .green {
+      color: var(--green-400);
+    }
+
+    .prompt-content .purple {
+      color: var(--purple-400);
+    }
+
+    /* Footer */
+    footer {
+      background: white;
+      border-top: 1px solid var(--slate-200);
+      padding: 3rem 0;
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.875rem;
+    }
+
+    footer p {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-badge">
+        <i data-lucide="layers" style="color: var(--blue-600);"></i>
+        <span>AI Ontology Engineering</span>
+      </div>
+      <h1>基于 SVO 的两阶段本体提取法</h1>
+      <p class="header-description">
+        从非结构化对话到严谨系统设计的标准工作流。通过引入<b>中间层表示 (Intermediate Representation)</b>，彻底解决 AI 在实体归属上的逻辑幻觉。
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- Problem Statement -->
+      <div class="problem-section">
+        <div class="problem-card">
+          <h2 class="problem-title">
+            <i data-lucide="alert-triangle" style="color: var(--amber-500);"></i>
+            为什么直接提取会失败？
+          </h2>
+          <p>
+            直接让 AI 从访谈生成 Excel，容易掉进<b>"以对象为中心"的陷阱</b>。例如，因为访谈中说"上传发票"，AI 为了不丢失信息，会将"上传"作为"发票"的一个动作，导致逻辑错误。
+          </p>
+          <div class="code-example code-error">
+            ❌ 错误：Invoice.actions = ["Upload", "Verify"]
+          </div>
+        </div>
+        <div class="problem-divider"></div>
+        <div class="problem-card">
+          <h2 class="problem-title">
+            <i data-lucide="check-circle" style="color: var(--emerald-500);"></i>
+            SVO 方案的优势
+          </h2>
+          <p>
+            本方案引入 SVO (Subject-Verb-Object) 作为中间层。先清洗语态，再提取逻辑，最后进行映射。这就好比编译器先生成 AST (抽象语法树) 再生成机器码。
+          </p>
+          <div class="code-example code-success">
+            ✅ 正确：Employee.actions = ["Upload"] → Target: Invoice
+          </div>
+        </div>
+      </div>
+
+      <!-- Pipeline Navigation -->
+      <div class="pipeline-grid">
+        <div class="pipeline-card active" data-step="1" data-color="blue" onclick="setActiveStep(1)">
+          <div class="pipeline-icon">
+            <i data-lucide="user"></i>
+          </div>
+          <h3 class="pipeline-title">阶段一：角色视角还原</h3>
+          <p class="pipeline-subtitle">Role Normalization</p>
+          <p class="pipeline-description">解决口语省略主语的问题，将混乱的访谈转化为"剧本"。</p>
+          <div class="pipeline-indicator"></div>
+        </div>
+        <div class="pipeline-card" data-step="2" data-color="purple" onclick="setActiveStep(2)">
+          <div class="pipeline-icon">
+            <i data-lucide="cpu"></i>
+          </div>
+          <h3 class="pipeline-title">阶段二：SVO 原子提取</h3>
+          <p class="pipeline-subtitle">Logic Extraction</p>
+          <p class="pipeline-description">提取 Subject(施动)-Verb(动作)-Object(受动) 三元组，确立逻辑归属。</p>
+          <div class="pipeline-indicator"></div>
+        </div>
+        <div class="pipeline-card" data-step="3" data-color="emerald" onclick="setActiveStep(3)">
+          <div class="pipeline-icon">
+            <i data-lucide="database"></i>
+          </div>
+          <h3 class="pipeline-title">阶段三：本体映射</h3>
+          <p class="pipeline-subtitle">Ontology Mapping</p>
+          <p class="pipeline-description">将 SVO 映射到 Excel/Schema。只有 Subject 拥有 Action，Object 拥有 State。</p>
+          <div class="pipeline-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Demo Area -->
+      <div class="demo-container">
+        <div class="demo-header">
+          <div class="demo-header-left">
+            <i data-lucide="search" class="icon-sm"></i>
+            <span>Transformation Viewer</span>
+          </div>
+          <div class="demo-step-badge" id="stepBadge">Step 1 / 3</div>
+        </div>
+        <div class="demo-content">
+          <div class="demo-flex">
+            <div class="code-block">
+              <div class="code-block-label" id="leftLabel">
+                <i data-lucide="file-text" class="icon-sm"></i>
+                原始访谈 (Raw Transcript)
+              </div>
+              <div class="code-block-content">
+                <pre id="leftCode">"这就得上传发票，然后那个系统有时候识别不对，就得退回来。"</pre>
+              </div>
+            </div>
+
+            <div class="demo-arrow">
+              <div class="arrow-circle" id="arrowCircle">
+                <i data-lucide="arrow-right" class="icon-sm"></i>
+              </div>
+              <span class="arrow-text">Processing</span>
+            </div>
+
+            <div class="code-block">
+              <div class="code-block-label blue" id="rightLabel">
+                <i data-lucide="code" class="icon-sm"></i>
+                结构化剧本 (Structured Script)
+              </div>
+              <div class="code-block-content">
+                <pre id="rightCode">[角色: Employee] 
+  -> 动作: 上传发票凭证
+  -> 备注: 必须是图片
+
+[角色: InvoiceOCR] 
+  -> 动作: 识别发票内容
+  -> 触发: 上传后自动触发
+
+[角色: FinanceReviewer]
+  -> 动作: 退回申请单
+  -> 条件: 识别不对</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Laws of Physics -->
+      <h2 class="section-title">本体构建的"物理定律"</h2>
+      <div class="rules-grid">
+        <div class="rule-card law">
+          <h4>第一定律：资源被动律</h4>
+          <p class="rule-formula">Object ≠ Subject</p>
+          <p class="rule-explanation">单据 (Document)、凭证 (Evidence)
+            等资源类对象，永远是被动的。它们只能拥有'状态'，不能拥有'动作'。如果发票'上传'了，一定是有人做了这件事。</p>
+        </div>
+        <div class="rule-card law">
+          <h4>第二定律：逻辑归属律</h4>
+          <p class="rule-formula">Action ∈ Agent</p>
+          <p class="rule-explanation">所有的 Action 必须挂载在 Role (人) 或 System (系统) 下。如果找不到执行者，就说明提取的信息是不完整的，需要回溯上下文补全。</p>
+        </div>
+      </div>
+
+      <!-- Implementation Guide -->
+      <div class="prompt-section">
+        <div class="prompt-header">
+          <i data-lucide="code" style="color: var(--purple-400);"></i>
+          <h2>Prompt 实施指南</h2>
+        </div>
+        <div class="prompt-grid">
+          <div class="prompt-card">
+            <h3 class="blue">Prompt 1: 角色还原</h3>
+            <div class="prompt-content">
+              <span class="green"># Role:</span> 业务分析师<br>
+              <span class="green"># Task:</span> 将访谈重写为"角色-行为"清单<br>
+              <br>
+              规则：<br>
+              1. 补全主语：如果说"发票要上传"，重写为"员工上传发票"。<br>
+              2. 区分系统与人：明确动作触发源。<br>
+              <br>
+              <span class="purple"># Output:</span><br>
+              - [角色: Employee]: 动作描述...<br>
+              - [角色: System]: 动作描述...
+            </div>
+          </div>
+          <div class="prompt-card">
+            <h3 class="purple">Prompt 2: SVO 提取</h3>
+            <div class="prompt-content">
+              <span class="green"># Role:</span> 逻辑提取引擎<br>
+              <span class="green"># Task:</span> 提取 SVO 原子<br>
+              <br>
+              物理定律：<br>
+              1. Resource对象不能做Subject。<br>
+              2. 状态变化记入 Effect 字段。<br>
+              <br>
+              <span class="purple"># JSON Output:</span><br>
+              { "Subject": "Who", "Action": "What", "Object": "Target" }
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>AI Ontology Extraction Pipeline v3.0</p>
+      <p>Designed for High-Precision Business Logic Modeling</p>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Demo data
+    const DEMO_DATA = {
+      raw: `"这就得上传发票，然后那个系统有时候识别不对，就得退回来。"`,
+      script: `[角色: Employee] 
+  -> 动作: 上传发票凭证
+  -> 备注: 必须是图片
+
+[角色: InvoiceOCR] 
+  -> 动作: 识别发票内容
+  -> 触发: 上传后自动触发
+
+[角色: FinanceReviewer]
+  -> 动作: 退回申请单
+  -> 条件: 识别不对`,
+      svo: `[
+  {
+    "Subject": "Employee",
+    "Action": "Upload",
+    "Object": "Invoice"
+  },
+  {
+    "Subject": "InvoiceOCR",
+    "Action": "Verify",
+    "Object": "Invoice"
+  },
+  {
+    "Subject": "FinanceReviewer",
+    "Action": "Return",
+    "Object": "Application"
+  }
+]`,
+      ontology: `// Employee (Role)
+Actions: 
+  - Upload(Target=Invoice)
+
+// InvoiceOCR (System)
+Actions: 
+  - Verify(Target=Invoice)
+
+// Invoice (Evidence)
+Actions: [EMPTY]  <-- 修正点！
+States: 
+  - Uploaded
+  - Verified`
+    };
+
+    const STEP_CONFIG = [
+      {
+        inputLabel: "原始访谈 (Raw Transcript)",
+        outputLabel: "结构化剧本 (Structured Script)",
+        color: "blue",
+        leftData: DEMO_DATA.raw,
+        rightData: DEMO_DATA.script
+      },
+      {
+        inputLabel: "结构化剧本",
+        outputLabel: "SVO JSON (中间层)",
+        color: "purple",
+        leftData: DEMO_DATA.script,
+        rightData: DEMO_DATA.svo
+      },
+      {
+        inputLabel: "SVO JSON",
+        outputLabel: "最终本体 (Final Ontology)",
+        color: "emerald",
+        leftData: DEMO_DATA.svo,
+        rightData: DEMO_DATA.ontology
+      }
+    ];
+
+    function setActiveStep(step) {
+      // Update pipeline cards
+      document.querySelectorAll('.pipeline-card').forEach(card => {
+        const cardStep = parseInt(card.dataset.step);
+        const cardColor = card.dataset.color;
+        card.classList.remove('active', 'blue', 'purple', 'emerald');
+        if (cardStep === step) {
+          card.classList.add('active', cardColor);
+        }
+      });
+
+      // Update demo content
+      const config = STEP_CONFIG[step - 1];
+
+      document.getElementById('stepBadge').textContent = `Step ${step} / 3`;
+      document.getElementById('leftLabel').innerHTML = `<i data-lucide="file-text" class="icon-sm"></i>${config.inputLabel}`;
+      document.getElementById('rightLabel').innerHTML = `<i data-lucide="code" class="icon-sm"></i>${config.outputLabel}`;
+      document.getElementById('rightLabel').className = `code-block-label ${config.color}`;
+      document.getElementById('leftCode').textContent = config.leftData;
+      document.getElementById('rightCode').textContent = config.rightData;
+
+      // Update arrow color
+      const arrowCircle = document.getElementById('arrowCircle');
+      arrowCircle.className = `arrow-circle ${config.color}`;
+
+      // Reinitialize icons
+      lucide.createIcons();
+    }
+  </script>
+</body>
+
+</html>

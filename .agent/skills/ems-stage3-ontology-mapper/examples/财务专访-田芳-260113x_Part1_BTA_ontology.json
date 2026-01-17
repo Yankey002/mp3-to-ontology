@@ -1,0 +1,705 @@
+{
+  "objects": [
+    {
+      "object_type": "Employee",
+      "display_name": "员工",
+      "description": "全员基础信息库。申请人、审批人、财务专员、项目经理等均属于此对象，通过 role_tags 区分角色。",
+      "category": "Role",
+      "relationship_notes": "【员工】发起【BTA申请单】；【员工】作为审批人审批流程；【员工】可作为合住人参与住宿标准计算。",
+      "primary_key": "employee_id",
+      "properties": [
+        {
+          "name": "employee_id",
+          "type": "String",
+          "description": "工号 (PK)"
+        },
+        {
+          "name": "full_name",
+          "type": "String",
+          "description": "员工姓名"
+        },
+        {
+          "name": "department_level4",
+          "type": "String",
+          "description": "四级部门（组织架构字段）",
+          "is_foreign_key": true,
+          "references": "Department.department_id"
+        },
+        {
+          "name": "grade_level",
+          "type": "String",
+          "description": "人员等级（用于住宿标准）"
+        },
+        {
+          "name": "outstanding_loan",
+          "type": "Double",
+          "description": "未清借款余额"
+        },
+        {
+          "name": "role_tags",
+          "type": "List<String>",
+          "description": "系统角色: ['General_User', 'Approver', 'Finance_Specialist', 'Project_Manager']"
+        }
+      ]
+    },
+    {
+      "object_type": "BTA_Application",
+      "display_name": "BTA出差申请单",
+      "description": "差旅出差申请表单，包含出差行程、项目归属、公司待定、预算与借款等信息。",
+      "category": "Document",
+      "relationship_notes": "【BTA出差申请单】由【员工】发起；关联至【项目】与【部门】；审批通过后同步至【商旅平台】；在存在借款时进入【财务审核】。",
+      "primary_key": "bta_id",
+      "lifecycle": [
+        "Draft",
+        "Pending_Approval",
+        "Approved",
+        "Finance_Review",
+        "Returned",
+        "Archived"
+      ],
+      "properties": [
+        {
+          "name": "bta_id",
+          "type": "String",
+          "description": "申请单唯一编号"
+        },
+        {
+          "name": "applicant_id",
+          "type": "String",
+          "description": "申请人ID",
+          "is_foreign_key": true,
+          "references": "Employee.employee_id",
+          "required": true
+        },
+        {
+          "name": "is_domestic",
+          "type": "Boolean",
+          "description": "是否国内出差"
+        },
+        {
+          "name": "is_customer_paid",
+          "type": "Boolean",
+          "description": "是否客户付费"
+        },
+        {
+          "name": "billing_and_collection_flag",
+          "type": "Boolean",
+          "description": "是否单独开票回款（客户付费相关）"
+        },
+        {
+          "name": "start_time",
+          "type": "DateTime",
+          "description": "出差开始时间"
+        },
+        {
+          "name": "end_time",
+          "type": "DateTime",
+          "description": "出差结束时间"
+        },
+        {
+          "name": "origin",
+          "type": "String",
+          "description": "出发地"
+        },
+        {
+          "name": "destinations",
+          "type": "List<String>",
+          "description": "目的地列表（支持多选）"
+        },
+        {
+          "name": "trip_purpose",
+          "type": "String",
+          "description": "出差目的"
+        },
+        {
+          "name": "project_code",
+          "type": "String",
+          "description": "项目编码",
+          "is_foreign_key": true,
+          "references": "Project.project_code"
+        },
+        {
+          "name": "department_level4",
+          "type": "String",
+          "description": "四级部门（由项目推导）",
+          "is_foreign_key": true,
+          "references": "Department.department_id"
+        },
+        {
+          "name": "company_hold_flag",
+          "type": "Boolean",
+          "description": "是否公司待定（公司统一预订）"
+        },
+        {
+          "name": "company_hold_ticket_selected",
+          "type": "Boolean",
+          "description": "公司待定机票是否选择"
+        },
+        {
+          "name": "company_hold_hotel_selected",
+          "type": "Boolean",
+          "description": "公司待定酒店是否选择"
+        },
+        {
+          "name": "flight_itinerary",
+          "type": "String",
+          "description": "航班/行程信息（单程/往返/多程）"
+        },
+        {
+          "name": "budget_amount",
+          "type": "Double",
+          "description": "预算金额（用于项目预算扣减）"
+        },
+        {
+          "name": "hotel_budget",
+          "type": "Double",
+          "description": "酒店预算金额（预订酒店时必填）"
+        },
+        {
+          "name": "loan_amount",
+          "type": "Double",
+          "description": "借款金额"
+        },
+        {
+          "name": "customer_budget_id",
+          "type": "String",
+          "description": "客户方预算数据引用（客户付费场景）",
+          "is_foreign_key": true,
+          "references": "CustomerBudget.budget_id"
+        },
+        {
+          "name": "expat_allowance_selected",
+          "type": "Boolean",
+          "description": "是否勾选外派补助（长期出差）"
+        },
+        {
+          "name": "expat_allowance_amount",
+          "type": "Double",
+          "description": "外派补助金额（随工资发放）"
+        },
+        {
+          "name": "co_stay_partner_id",
+          "type": "String",
+          "description": "合住人ID",
+          "is_foreign_key": true,
+          "references": "Employee.employee_id"
+        },
+        {
+          "name": "co_stay_partner_grade",
+          "type": "String",
+          "description": "合住人等级（用于住宿标准联动）"
+        },
+        {
+          "name": "itinerary_detour_flag",
+          "type": "Boolean",
+          "description": "是否存在绕行/目的地变更"
+        },
+        {
+          "name": "itinerary_change_reason",
+          "type": "String",
+          "description": "绕行/变更原因说明"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "流程状态"
+        }
+      ]
+    },
+    {
+      "object_type": "Project",
+      "display_name": "项目",
+      "description": "项目主数据，用于差旅归集与预算扣减。",
+      "category": "MasterData",
+      "relationship_notes": "【项目】被【BTA出差申请单】引用；【BTA系统】按项目扣减预算。",
+      "primary_key": "project_code",
+      "properties": [
+        {
+          "name": "project_code",
+          "type": "String",
+          "description": "项目编码 (PK)"
+        },
+        {
+          "name": "project_name",
+          "type": "String",
+          "description": "项目名称"
+        },
+        {
+          "name": "project_type",
+          "type": "String",
+          "description": "项目类型（可用于差旅/借款特殊规则）"
+        },
+        {
+          "name": "budget_remaining",
+          "type": "Double",
+          "description": "项目剩余预算"
+        }
+      ]
+    },
+    {
+      "object_type": "Department",
+      "display_name": "部门",
+      "description": "组织架构主数据（包含四级部门）。",
+      "category": "MasterData",
+      "relationship_notes": "【部门】用于【BTA出差申请单】归属与权限/审批链路推导。",
+      "primary_key": "department_id",
+      "properties": [
+        {
+          "name": "department_id",
+          "type": "String",
+          "description": "部门ID (PK)"
+        },
+        {
+          "name": "department_name",
+          "type": "String",
+          "description": "部门名称"
+        },
+        {
+          "name": "level",
+          "type": "Integer",
+          "description": "组织层级"
+        }
+      ]
+    },
+    {
+      "object_type": "CustomerBudget",
+      "display_name": "客户方预算",
+      "description": "客户付费场景下的客户方预算数据（可来自外部系统或明细表）。",
+      "category": "Evidence",
+      "relationship_notes": "【客户方预算】被【BTA出差申请单】引用，用于校验借款/预算不得超出客户预算。",
+      "primary_key": "budget_id",
+      "properties": [
+        {
+          "name": "budget_id",
+          "type": "String",
+          "description": "预算记录ID (PK)"
+        },
+        {
+          "name": "customer_id",
+          "type": "String",
+          "description": "客户ID"
+        },
+        {
+          "name": "budget_amount",
+          "type": "Double",
+          "description": "客户方预算金额"
+        },
+        {
+          "name": "source_system",
+          "type": "String",
+          "description": "数据来源系统/明细表"
+        }
+      ]
+    },
+    {
+      "object_type": "HRExpatAllowanceData",
+      "display_name": "人事外派补助数据",
+      "description": "外派补助随工资发放所需的数据快照（由通知服务推送到人事侧）。",
+      "category": "Evidence",
+      "relationship_notes": "【人事外派补助数据】由【通知服务】生成并推送；用于【人事系统】工资发放。",
+      "primary_key": "record_id",
+      "properties": [
+        {
+          "name": "record_id",
+          "type": "String",
+          "description": "记录ID (PK)"
+        },
+        {
+          "name": "employee_id",
+          "type": "String",
+          "description": "员工ID",
+          "is_foreign_key": true,
+          "references": "Employee.employee_id"
+        },
+        {
+          "name": "bta_id",
+          "type": "String",
+          "description": "关联BTA申请单ID",
+          "is_foreign_key": true,
+          "references": "BTA_Application.bta_id"
+        },
+        {
+          "name": "allowance_amount",
+          "type": "Double",
+          "description": "外派补助金额"
+        },
+        {
+          "name": "sent_time",
+          "type": "DateTime",
+          "description": "推送时间"
+        }
+      ]
+    },
+    {
+      "object_type": "CompanyHoldConsumptionData",
+      "display_name": "公司待定消费数据",
+      "description": "商旅平台回传的公司待定预订/消费数据，用于财务损益入账。",
+      "category": "Evidence",
+      "relationship_notes": "【公司待定消费数据】由【商旅平台】次月回传；被【财务】用于损益入账。",
+      "primary_key": "data_id",
+      "properties": [
+        {
+          "name": "data_id",
+          "type": "String",
+          "description": "数据ID (PK)"
+        },
+        {
+          "name": "bta_id",
+          "type": "String",
+          "description": "关联BTA申请单ID",
+          "is_foreign_key": true,
+          "references": "BTA_Application.bta_id"
+        },
+        {
+          "name": "ticket_cost",
+          "type": "Double",
+          "description": "机票费用"
+        },
+        {
+          "name": "hotel_cost",
+          "type": "Double",
+          "description": "酒店费用"
+        },
+        {
+          "name": "month",
+          "type": "String",
+          "description": "回传月份（YYYY-MM）"
+        }
+      ]
+    },
+    {
+      "object_type": "BTASystem",
+      "display_name": "BTA系统",
+      "description": "差旅申请流程控制系统，负责表单规则、校验、路由与对外同步。",
+      "category": "System",
+      "relationship_notes": "【BTA系统】承载【BTA出差申请单】流程；在审批通过后同步至【商旅平台】；执行预算必填、借款限制等规则。",
+      "primary_key": "system_id",
+      "properties": [
+        {
+          "name": "system_id",
+          "type": "String",
+          "description": "系统ID (PK)"
+        }
+      ]
+    },
+    {
+      "object_type": "LoanChecker",
+      "display_name": "借款校验系统",
+      "description": "自动汇总/检查员工未清借款余额的系统模块。",
+      "category": "System",
+      "relationship_notes": "【借款校验系统】用于拦截“前款不清，后款不借”等规则。",
+      "primary_key": "checker_id",
+      "properties": [
+        {
+          "name": "checker_id",
+          "type": "String",
+          "description": "系统ID (PK)"
+        }
+      ]
+    },
+    {
+      "object_type": "BudgetChecker",
+      "display_name": "预算检查器",
+      "description": "预算校验模块（现状以必填与扣减为主，可扩展预算合理性强控）。",
+      "category": "System",
+      "relationship_notes": "【预算检查器】在公司待定/预算填写时触发校验。",
+      "primary_key": "checker_id",
+      "properties": [
+        {
+          "name": "checker_id",
+          "type": "String",
+          "description": "系统ID (PK)"
+        }
+      ]
+    },
+    {
+      "object_type": "NotificationService",
+      "display_name": "通知服务",
+      "description": "消息/邮件通知服务，用于跨系统数据同步与提醒。",
+      "category": "System",
+      "relationship_notes": "【通知服务】将外派补助数据推送至【人事系统】侧用于工资发放。",
+      "primary_key": "service_id",
+      "properties": [
+        {
+          "name": "service_id",
+          "type": "String",
+          "description": "服务ID (PK)"
+        }
+      ]
+    },
+    {
+      "object_type": "TravelPlatform",
+      "display_name": "商旅平台",
+      "description": "携程等商旅平台，用于公司待定机票/酒店预订及回传消费数据。",
+      "category": "System",
+      "relationship_notes": "【商旅平台】接收【BTA系统】同步的行程并执行预订；次月回传公司待定消费数据。",
+      "primary_key": "platform_id",
+      "properties": [
+        {
+          "name": "platform_id",
+          "type": "String",
+          "description": "平台ID (PK)"
+        },
+        {
+          "name": "provider_name",
+          "type": "String",
+          "description": "平台名称（如携程）"
+        }
+      ]
+    },
+    {
+      "object_type": "LodgingStandardPolicy",
+      "display_name": "住宿与租房标准政策",
+      "description": "住宿/租房报销与借款参考标准，用于超标提示与酒店展示约束。",
+      "category": "Policy",
+      "relationship_notes": "【住宿与租房标准政策】为住宿标准计算提供依据；可与合住人等级联动影响酒店标准展示。",
+      "primary_key": "policy_id",
+      "properties": [
+        {
+          "name": "policy_id",
+          "type": "String",
+          "description": "政策ID (PK)"
+        },
+        {
+          "name": "grade_level",
+          "type": "String",
+          "description": "人员等级"
+        },
+        {
+          "name": "lodging_limit",
+          "type": "Double",
+          "description": "住宿标准上限"
+        },
+        {
+          "name": "rental_limit",
+          "type": "Double",
+          "description": "租房标准上限"
+        }
+      ]
+    }
+  ],
+  "logic_rules": [
+    {
+      "rule_id": "rule_outstanding_loan_block",
+      "display_name": "未清借款拦截",
+      "description": "若员工存在未清借款余额，则禁止发起新的借款。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF (Employee.outstanding_loan > 0) THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_company_hold_requires_flight",
+      "display_name": "公司待定必须选择航班",
+      "description": "勾选公司待定后必须选择航班/行程信息，否则无法预订。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF (BTA_Application.company_hold_flag = true) AND (BTA_Application.flight_itinerary IS NULL OR BTA_Application.flight_itinerary = '') THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_company_hold_budget_required",
+      "display_name": "公司待定机票/酒店必须填写预算",
+      "description": "选择公司待定机票或酒店时，预算金额必须填写。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF ((BTA_Application.company_hold_ticket_selected = true) OR (BTA_Application.company_hold_hotel_selected = true)) AND (BTA_Application.budget_amount IS NULL) THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_hotel_booking_budget_required",
+      "display_name": "预订酒店必须填写酒店预算",
+      "description": "预订酒店时酒店预算金额必填。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF (BTA_Application.company_hold_hotel_selected = true) AND (BTA_Application.hotel_budget IS NULL) THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_company_hold_disallow_loan",
+      "display_name": "公司待定机票/酒店禁止借款",
+      "description": "公司待定的机票或酒店费用由公司承担，不允许就该部分再申请借款。",
+      "severity": "high",
+      "type": "constraint",
+      "logic_expression": "IF (BTA_Application.company_hold_flag = true) AND ((BTA_Application.company_hold_ticket_selected = true) OR (BTA_Application.company_hold_hotel_selected = true)) AND (BTA_Application.loan_amount > 0) THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_customer_budget_limit",
+      "display_name": "客户付费借款/预算不超客户预算",
+      "description": "客户付费场景下，借款金额与申请预算不应超过客户方预算金额。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF (BTA_Application.is_customer_paid = true) THEN (BTA_Application.loan_amount <= CustomerBudget.budget_amount) AND (BTA_Application.budget_amount <= CustomerBudget.budget_amount)",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_itinerary_change_requires_reason",
+      "display_name": "绕行/目的地变更必须说明原因",
+      "description": "行程绕行或目的地变更时，必须提供原因说明并在审批中体现。",
+      "severity": "high",
+      "type": "validation",
+      "logic_expression": "IF (BTA_Application.itinerary_detour_flag = true) AND (BTA_Application.itinerary_change_reason IS NULL OR BTA_Application.itinerary_change_reason = '') THEN VIOLATION",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_single_project_only",
+      "display_name": "单项目限制",
+      "description": "出差申请单仅允许关联一个项目，不支持多项目分摊。",
+      "severity": "high",
+      "type": "constraint",
+      "logic_expression": "BTA_Application.project_code IS NOT NULL",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_route_finance_review_when_has_loan",
+      "display_name": "存在借款则进入财务审核",
+      "description": "当出差申请存在借款时，流程自动路由到财务审核节点；无借款则跳过财务审核。",
+      "severity": "medium",
+      "type": "automation",
+      "logic_expression": "IF (BTA_Application.loan_amount > 0) THEN ROUTE(Finance_Review) ELSE ROUTE(Bypass_Finance_Review)",
+      "on_violation": "AUTO_EXECUTE"
+    },
+    {
+      "rule_id": "rule_expat_allowance_disallow_duplicate",
+      "display_name": "外派补助禁止重复报销",
+      "description": "勾选外派补助后，该补助随工资发放，报销阶段不允许再次申报补助金额。",
+      "severity": "high",
+      "type": "constraint",
+      "logic_expression": "IF (BTA_Application.expat_allowance_selected = true) THEN DISALLOW(Reimbursement.ExpatAllowanceAmount)",
+      "on_violation": "BLOCK"
+    },
+    {
+      "rule_id": "rule_cost_estimate_enhancement",
+      "display_name": "机票/酒店预算参考商旅预估（需求）",
+      "description": "预算金额建议由商旅平台基于行程时间段返回预估费用，用于提升预算真实性与约束。",
+      "severity": "low",
+      "type": "automation",
+      "logic_expression": "IF (BTA_Application.company_hold_flag = true) THEN TravelPlatform.ESTIMATE_COST(BTA_Application.start_time, BTA_Application.end_time, BTA_Application.destinations)",
+      "on_violation": "WARN"
+    },
+    {
+      "rule_id": "rule_lodging_standard_by_costay_grade",
+      "display_name": "合住取高等级住宿标准",
+      "description": "多人合住且等级不同的情况下，住宿标准按更高等级计算，并影响酒店可订范围。",
+      "severity": "medium",
+      "type": "automation",
+      "logic_expression": "IF (BTA_Application.co_stay_partner_id IS NOT NULL) AND (Employee.grade_level != CoStayPartner.grade_level) THEN USE_MAX_GRADE_STANDARD",
+      "on_violation": "AUTO_EXECUTE"
+    }
+  ],
+  "action_types": [
+    {
+      "action_type": "submit_bta",
+      "display_name": "提交BTA出差申请",
+      "performed_by": "Employee (role_tags: General_User)",
+      "description": "申请人填写出差申请单并提交。",
+      "precondition": "所有必填字段已填写",
+      "postcondition": "状态变更为'Pending_Approval'",
+      "inputs": [
+        "BTA_Application"
+      ],
+      "triggers_rule": [
+        "rule_outstanding_loan_block",
+        "rule_company_hold_budget_required",
+        "rule_company_hold_requires_flight",
+        "rule_company_hold_disallow_loan",
+        "rule_customer_budget_limit"
+      ]
+    },
+    {
+      "action_type": "populate_employee_profile",
+      "display_name": "带入员工信息",
+      "performed_by": "BTASystem",
+      "description": "从人事系统带入员工基础信息并预填表单。",
+      "inputs": [
+        "Employee",
+        "BTA_Application"
+      ]
+    },
+    {
+      "action_type": "check_outstanding_loan",
+      "display_name": "检查未清借款",
+      "performed_by": "LoanChecker",
+      "description": "汇总员工未清借款余额并用于拦截新借款。",
+      "inputs": [
+        "Employee.outstanding_loan"
+      ],
+      "triggers_rule": [
+        "rule_outstanding_loan_block"
+      ]
+    },
+    {
+      "action_type": "select_company_hold",
+      "display_name": "选择公司待定",
+      "performed_by": "Employee (role_tags: General_User)",
+      "description": "申请人在BTA申请单中选择公司待定（公司统一预订）。",
+      "inputs": [
+        "BTA_Application.company_hold_flag"
+      ]
+    },
+    {
+      "action_type": "sync_to_travel_platform",
+      "display_name": "同步出差信息到商旅平台",
+      "performed_by": "BTASystem",
+      "description": "审批通过后将出差行程与预订信息同步至商旅平台。",
+      "precondition": "状态为'Approved'",
+      "inputs": [
+        "BTA_Application"
+      ]
+    },
+    {
+      "action_type": "book_company_hold",
+      "display_name": "执行公司待定预订",
+      "performed_by": "TravelPlatform",
+      "description": "商旅平台接收同步信息并创建机票/酒店预订。",
+      "inputs": [
+        "BTA_Application.flight_itinerary",
+        "BTA_Application.company_hold_ticket_selected",
+        "BTA_Application.company_hold_hotel_selected"
+      ]
+    },
+    {
+      "action_type": "notify_hr_expat_allowance",
+      "display_name": "推送外派补助至人事侧",
+      "performed_by": "NotificationService",
+      "description": "将外派补助数据以邮件/消息形式推送给人事侧用于工资发放。",
+      "precondition": "勾选外派补助",
+      "inputs": [
+        "HRExpatAllowanceData"
+      ]
+    },
+    {
+      "action_type": "route_finance_review",
+      "display_name": "路由财务审核",
+      "performed_by": "BTASystem",
+      "description": "根据是否存在借款决定是否进入财务审核节点。",
+      "inputs": [
+        "BTA_Application.loan_amount"
+      ],
+      "triggers_rule": [
+        "rule_route_finance_review_when_has_loan"
+      ]
+    },
+    {
+      "action_type": "verify_rental_fee_standard",
+      "display_name": "核验租房费用标准",
+      "performed_by": "Employee (role_tags: Finance_Specialist)",
+      "description": "财务专员核验租房费用是否超出标准，并在必要时提示差异。",
+      "inputs": [
+        "BTA_Application",
+        "LodgingStandardPolicy"
+      ]
+    },
+    {
+      "action_type": "approve_high_loan_amount",
+      "display_name": "审批高借款金额",
+      "performed_by": "Employee (role_tags: Approver)",
+      "description": "审批人对借款金额差异或超标准情况进行确认与审批。",
+      "inputs": [
+        "BTA_Application.loan_amount"
+      ]
+    }
+  ]
+}
+

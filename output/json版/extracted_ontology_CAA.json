@@ -1,0 +1,635 @@
+{
+    "version": "3.0",
+    "domain": "ERP费控 - CAA流程 (其他借款申请)",
+    "classes": [
+        {
+            "name": "CAA (其他借款申请)",
+            "description": "非差旅类费用的借款申请单据，适用于备用金、部门活动费、临时费用等场景。",
+            "category": "Document",
+            "lifecycle": [
+                "草稿",
+                "待审批",
+                "财务审核中",
+                "已支付",
+                "已驳回",
+                "挂起",
+                "退回补附件"
+            ],
+            "properties": [
+                {
+                    "name": "申请单号",
+                    "type": "String",
+                    "required": true,
+                    "description": "系统自动生成的唯一标识"
+                },
+                {
+                    "name": "借款金额",
+                    "type": "Number",
+                    "required": true,
+                    "description": "申请借款的总金额",
+                    "validation": "必须 <= 前置邮件审批金额"
+                },
+                {
+                    "name": "借款类型",
+                    "type": "Enum(备用金, 临时费用, 部门活动费, 行政临时费用, 计划部门活动)",
+                    "required": true,
+                    "description": "借款的业务分类，决定所需附件"
+                },
+                {
+                    "name": "申请时间",
+                    "type": "DateTime",
+                    "required": true
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_CAA_001",
+                    "description": "存在未归还借款时不可再次借款",
+                    "severity": "high",
+                    "type": "constraint",
+                    "condition": "Employee.HasOutstandingLoan == True"
+                },
+                {
+                    "id": "R_CAA_002",
+                    "description": "申请金额不得超过邮件审批金额",
+                    "severity": "high",
+                    "type": "validation",
+                    "condition": "CAA.Amount <= MailApproval.ApprovedAmount"
+                },
+                {
+                    "id": "R_CAA_003",
+                    "description": "差旅类费用不得走CAA流程",
+                    "severity": "high",
+                    "type": "constraint",
+                    "condition": "ExpenseType != 'Travel'"
+                },
+                {
+                    "id": "R_CAA_004",
+                    "description": "活动费类型必须附带活动方案",
+                    "severity": "medium",
+                    "type": "validation",
+                    "condition": "Type == '部门活动费' && ActivityPlan.IsAttached"
+                },
+                {
+                    "id": "R_CAA_005",
+                    "description": "装修/场地租赁等费用应由行政统一提交",
+                    "severity": "medium",
+                    "type": "constraint",
+                    "condition": "ExpenseCategory in ['装修', '场地租赁']"
+                },
+                {
+                    "id": "R_CAA_006",
+                    "description": "发票识别错误(如支付记录被误认为发票)需退回重走全流程",
+                    "severity": "high",
+                    "type": "validation"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "提交",
+                    "description": "员工发起借款申请",
+                    "role": "Employee",
+                    "precondition": "无未还借款 && 已上传邮件审批",
+                    "postcondition": "进入领导审批节点"
+                },
+                {
+                    "name": "领导审批",
+                    "role": "Approver",
+                    "postcondition": "流转至财务审核"
+                },
+                {
+                    "name": "财务通过",
+                    "description": "财务审核无误，批准放款",
+                    "role": "FinanceReviewer",
+                    "precondition": "金额一致 && 附件齐全",
+                    "postcondition": "进入付款流程"
+                },
+                {
+                    "name": "核减",
+                    "description": "财务修改申请金额",
+                    "role": "FinanceReviewer",
+                    "postcondition": "金额更新，流程继续"
+                },
+                {
+                    "name": "退回补附件",
+                    "description": "退回给申请人补充材料，补完后直接回财务节点",
+                    "role": "FinanceReviewer",
+                    "postcondition": "状态变为'退回补附件'，无需重走领导审批"
+                },
+                {
+                    "name": "驳回(退回)",
+                    "description": "完全驳回申请，需重新走全流程（如发票错误）",
+                    "role": "FinanceReviewer",
+                    "postcondition": "状态变为'已驳回'，需从头提交"
+                },
+                {
+                    "name": "挂起",
+                    "description": "暂时搁置申请，发送消息通知员工解释问题",
+                    "role": "FinanceReviewer",
+                    "postcondition": "触发系统消息/邮件通知员工"
+                }
+            ],
+            "relations": [
+                {
+                    "relation_name": "HAS_EVIDENCE",
+                    "target_class": "MailApproval",
+                    "cardinality": "1:1",
+                    "description": "必须关联前置邮件审批"
+                },
+                {
+                    "relation_name": "INCLUDES",
+                    "target_class": "Invoice",
+                    "cardinality": "1:N",
+                    "description": "包含的发票/票据"
+                },
+                {
+                    "relation_name": "REQUIRES",
+                    "target_class": "ActivityPlan",
+                    "cardinality": "1:1",
+                    "description": "活动费类型需提供活动方案"
+                },
+                {
+                    "relation_name": "REQUIRES",
+                    "target_class": "RentalContract",
+                    "cardinality": "1:1",
+                    "description": "房租类借款需提供租赁合同"
+                },
+                {
+                    "relation_name": "SUBMITTED_BY",
+                    "target_class": "Employee",
+                    "cardinality": "N:1"
+                },
+                {
+                    "relation_name": "REVIEWED_BY",
+                    "target_class": "FinanceReviewer",
+                    "cardinality": "N:1"
+                },
+                {
+                    "relation_name": "GOVERNED_BY",
+                    "target_class": "ExpensePolicy",
+                    "cardinality": "N:1",
+                    "description": "受财务制度约束"
+                }
+            ]
+        },
+        {
+            "name": "BTA (差旅申请)",
+            "description": "出差前的审批单据，用于预算预占和行程报备，涉及借款时流转至财务。",
+            "category": "Document",
+            "lifecycle": [
+                "草稿",
+                "待审批",
+                "已审批",
+                "财务审核中",
+                "已关闭"
+            ],
+            "properties": [
+                {
+                    "name": "申请编号",
+                    "type": "String",
+                    "required": true
+                },
+                {
+                    "name": "是否涉及借款",
+                    "type": "Boolean",
+                    "required": true,
+                    "description": "不涉及借款则不流转至财务"
+                },
+                {
+                    "name": "出差开始时间",
+                    "type": "Date",
+                    "required": true
+                },
+                {
+                    "name": "出差结束时间",
+                    "type": "Date",
+                    "required": true
+                },
+                {
+                    "name": "借款金额",
+                    "type": "Number",
+                    "description": "如需借款填写"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_BTA_001",
+                    "description": "借款申请需在出差结束前到达财务节点",
+                    "severity": "high",
+                    "type": "validation",
+                    "condition": "FinanceReviewDate <= BTA.EndDate"
+                },
+                {
+                    "id": "R_BTA_002",
+                    "description": "客户付费BTA需附带客户确认资料",
+                    "severity": "high",
+                    "type": "constraint"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "提交",
+                    "role": "Employee"
+                },
+                {
+                    "name": "审批",
+                    "role": "Approver"
+                },
+                {
+                    "name": "财务审核",
+                    "role": "FinanceReviewer",
+                    "precondition": "涉及借款"
+                },
+                {
+                    "name": "核减",
+                    "role": "FinanceReviewer"
+                }
+            ],
+            "relations": [
+                {
+                    "relation_name": "SUBMITTED_BY",
+                    "target_class": "Employee",
+                    "cardinality": "N:1"
+                },
+                {
+                    "relation_name": "HAS_EVIDENCE",
+                    "target_class": "CustomerConfirmation",
+                    "cardinality": "1:1",
+                    "description": "客户付费时必需"
+                }
+            ]
+        },
+        {
+            "name": "MailApproval (邮件审批)",
+            "description": "线下的前置审批邮件记录，作为借款或特殊费用的依据，早于CAA存在。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "批准金额",
+                    "type": "Number",
+                    "required": true,
+                    "description": "领导在邮件中批准的金额上限"
+                },
+                {
+                    "name": "审批人",
+                    "type": "String",
+                    "required": true
+                },
+                {
+                    "name": "审批日期",
+                    "type": "Date"
+                },
+                {
+                    "name": "截图附件",
+                    "type": "Attachment",
+                    "required": true
+                }
+            ],
+            "rules": [],
+            "actions": [
+                {
+                    "name": "上传",
+                    "role": "Employee"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "name": "Invoice (发票/票据)",
+            "description": "费用发生的证明材料，如增值税发票、定额发票、海外发票。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "发票类型",
+                    "type": "Enum(增值税发票, 定额发票, 电子发票, 海外发票, 其他)",
+                    "required": true
+                },
+                {
+                    "name": "票面金额",
+                    "type": "Number",
+                    "required": true
+                },
+                {
+                    "name": "开票日期",
+                    "type": "Date"
+                },
+                {
+                    "name": "税号",
+                    "type": "String"
+                },
+                {
+                    "name": "OCR识别状态",
+                    "type": "Boolean",
+                    "description": "系统票夹是否自动识别"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_INV_001",
+                    "description": "支付记录不能被误认为发票（票夹可能误识别）",
+                    "severity": "medium",
+                    "type": "validation"
+                },
+                {
+                    "id": "R_INV_002",
+                    "description": "票夹仅识别税号，抬头名称错误可能漏检",
+                    "severity": "low",
+                    "type": "recommendation"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "上传",
+                    "role": "Employee"
+                },
+                {
+                    "name": "OCR验证",
+                    "role": "InvoiceOCR"
+                }
+            ],
+            "relations": [
+                {
+                    "relation_name": "VERIFIED_BY",
+                    "target_class": "InvoiceOCR",
+                    "cardinality": "N:1"
+                }
+            ]
+        },
+        {
+            "name": "PaymentRecord (支付记录)",
+            "description": "支付凭证，如支付宝/微信支付截图，常被票夹误识别为发票。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "支付金额",
+                    "type": "Number",
+                    "required": true
+                },
+                {
+                    "name": "支付日期",
+                    "type": "Date"
+                },
+                {
+                    "name": "支付方式",
+                    "type": "Enum(支付宝, 微信, 银行转账)"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_PR_001",
+                    "description": "支付记录不可替代正式发票",
+                    "severity": "high",
+                    "type": "constraint"
+                }
+            ],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "ActivityPlan (活动方案)",
+            "description": "部门团建/培训活动的策划方案，活动费类CAA必须附带。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "活动内容",
+                    "type": "String"
+                },
+                {
+                    "name": "预估费用",
+                    "type": "Number"
+                }
+            ],
+            "rules": [],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "RentalContract (房租合同)",
+            "description": "员工租房合同，房租类借款必须附带。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "月租金额",
+                    "type": "Number"
+                },
+                {
+                    "name": "合同期限",
+                    "type": "String"
+                }
+            ],
+            "rules": [],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "CustomerConfirmation (客户确认)",
+            "description": "客户付费场景下的费用确认资料，如客户邮件或报销截图。",
+            "category": "Evidence",
+            "properties": [
+                {
+                    "name": "确认金额",
+                    "type": "Number",
+                    "description": "客户认可的包干或结算金额"
+                },
+                {
+                    "name": "确认方式",
+                    "type": "Enum(邮件, 客户系统截图, 表格)"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_CC_001",
+                    "description": "员工报销金额不得超过客户确认金额",
+                    "severity": "high",
+                    "type": "validation"
+                }
+            ],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "Employee (员工)",
+            "description": "发起费用申请的内部员工。",
+            "category": "Role",
+            "properties": [
+                {
+                    "name": "员工编号",
+                    "type": "String",
+                    "required": true
+                },
+                {
+                    "name": "姓名",
+                    "type": "String",
+                    "required": true
+                },
+                {
+                    "name": "部门",
+                    "type": "String"
+                },
+                {
+                    "name": "是否有未还借款",
+                    "type": "Boolean",
+                    "description": "系统自动校验，有未还借款则无法再借"
+                }
+            ],
+            "rules": [],
+            "actions": [],
+            "relations": [
+                {
+                    "relation_name": "BELONGS_TO",
+                    "target_class": "Department",
+                    "cardinality": "N:1"
+                }
+            ]
+        },
+        {
+            "name": "FinanceReviewer (财务审核员)",
+            "description": "负责审核借款和报销单据的财务人员。",
+            "category": "Role",
+            "properties": [
+                {
+                    "name": "负责实体",
+                    "type": "String",
+                    "description": "负责审核的法人实体"
+                }
+            ],
+            "rules": [],
+            "actions": [
+                {
+                    "name": "通过",
+                    "postcondition": "单据进入付款流程"
+                },
+                {
+                    "name": "核减",
+                    "description": "修改申请金额"
+                },
+                {
+                    "name": "退回补附件",
+                    "postcondition": "单据退回申请人，无需重走审批"
+                },
+                {
+                    "name": "驳回",
+                    "postcondition": "单据退回原点，需重走全流程"
+                },
+                {
+                    "name": "挂起",
+                    "description": "暂时中止处理，发送消息询问"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "name": "Approver (审批人)",
+            "description": "业务部门的审批人，如项目经理、交付总监、事业部领导。",
+            "category": "Role",
+            "properties": [
+                {
+                    "name": "审批级别",
+                    "type": "String",
+                    "description": "全签级别由财务制度规定"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_AP_001",
+                    "description": "特批需有领导邮件确认",
+                    "severity": "medium",
+                    "type": "constraint"
+                }
+            ],
+            "actions": [
+                {
+                    "name": "审批",
+                    "postcondition": "单据流转至下一节点"
+                },
+                {
+                    "name": "特批",
+                    "precondition": "有领导邮件授权"
+                }
+            ],
+            "relations": []
+        },
+        {
+            "name": "Department (部门)",
+            "description": "组织架构中的部门单元。",
+            "category": "MasterData",
+            "properties": [
+                {
+                    "name": "部门编码",
+                    "type": "String",
+                    "required": true
+                },
+                {
+                    "name": "部门名称",
+                    "type": "String",
+                    "required": true
+                }
+            ],
+            "rules": [],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "ExpensePolicy (费用制度)",
+            "description": "财务内部的费用审批和报销制度，由田芳/领导制定。",
+            "category": "Policy",
+            "properties": [
+                {
+                    "name": "全签级别",
+                    "type": "String",
+                    "description": "不同金额对应的审批层级"
+                },
+                {
+                    "name": "适用费用类型",
+                    "type": "List[String]"
+                }
+            ],
+            "rules": [
+                "不在制度中的情况需咨询田芳确认"
+            ],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "InvoiceOCR (票据识别系统)",
+            "description": "自动识别和验证发票的系统，与税务局对接。",
+            "category": "System",
+            "properties": [
+                {
+                    "name": "支持的发票类型",
+                    "type": "List[String]",
+                    "description": "增值税发票可自动识别，定额发票/海外发票可能误识别"
+                }
+            ],
+            "rules": [
+                {
+                    "id": "R_OCR_001",
+                    "description": "仅识别税号，抬头名称错误可能漏检",
+                    "severity": "low",
+                    "type": "recommendation"
+                }
+            ],
+            "actions": [],
+            "relations": []
+        },
+        {
+            "name": "NotificationService (通知服务)",
+            "description": "系统通知服务，挂起时自动发送微信消息/邮件通知员工。",
+            "category": "System",
+            "properties": [
+                {
+                    "name": "通知渠道",
+                    "type": "Enum(微信, 邮件)"
+                }
+            ],
+            "rules": [],
+            "actions": [
+                {
+                    "name": "发送通知",
+                    "precondition": "单据被挂起"
+                }
+            ],
+            "relations": []
+        }
+    ]
+}

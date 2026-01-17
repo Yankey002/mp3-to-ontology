@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Backup folder (暂时不用的文件)
+_backup/
+
+# Resources (音频/视频等大文件)
+resources/
+.model_cache 
+
+# Temp files
+*.tmp
+*.temp
+*.log
+
+# Models
+whisperx-runner/models/
